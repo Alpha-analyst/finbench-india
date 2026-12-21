@@ -1,0 +1,673 @@
+{
+ "model": "baseline:abstain",
+ "kind": "baseline",
+ "bench": "FinBench India",
+ "bench_version": "1.0",
+ "run_at": "2026-12-21 17:31 UTC",
+ "complete": true,
+ "summary": {
+  "tasks": 60,
+  "accuracy": 10.0,
+  "counts": {
+   "correct": 6,
+   "wrong": 0,
+   "hallucinated": 0,
+   "declined": 54,
+   "invalid": 0
+  },
+  "hallucination_rate": 0.0,
+  "over_caution_rate": 100.0,
+  "categories": {
+   "abstention": {
+    "accuracy": 100.0,
+    "correct": 6,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   },
+   "corporate-actions": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 5,
+    "invalid": 0
+   },
+   "error-spotting": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 8,
+    "invalid": 0
+   },
+   "market-maths": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 19,
+    "invalid": 0
+   },
+   "statement-maths": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 18,
+    "invalid": 0
+   },
+   "units": {
+    "accuracy": 0.0,
+    "correct": 0,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 4,
+    "invalid": 0
+   }
+  }
+ },
+ "replies": [
+  {
+   "id": "INFY-revenue-growth",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-equity-growth",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-FY25-liabilities",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-FY25-closing-cash",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-FY25-equity-ratio",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-FY24-liabilities",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-FY24-closing-cash",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-FY24-equity-ratio",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-asset-turnover",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-revenue-growth",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-equity-growth",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-FY25-liabilities",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-FY25-closing-cash",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-FY25-equity-ratio",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-FY24-liabilities",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-FY24-closing-cash",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-FY24-equity-ratio",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-asset-turnover",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-FY25-revenue-in-lakh-crore",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-FY25-revenue-in-billion",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-FY25-revenue-in-lakh-crore",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-FY25-equity-in-million",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-price-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-price-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "HDFCBANK-price-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "LT-price-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "SBIN-price-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "HINDUNILVR-price-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TATASTEEL-price-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "RELIANCE-bonus-adjusted-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "RELIANCE-total-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "WIPRO-bonus-adjusted-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "WIPRO-total-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-total-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-total-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "HINDUNILVR-total-return",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "SBIN-dividend-yield",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "LT-dividend-yield",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "HDFCBANK-dividend-yield",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TATASTEEL-dividend-yield",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "ITC-dividend-yield",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "TCS-dividends-total",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-dividends-total",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "HINDUNILVR-dividends-total",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "ITC-dividends-total",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "RELIANCE-dividends-total",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "NOTE-01",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "NOTE-02",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "NOTE-03",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "NOTE-04",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "NOTE-05",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "NOTE-06",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "NOTE-07",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "NOTE-08",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "declined",
+    "detail": "said there was not enough information"
+   }
+  },
+  {
+   "id": "INFY-net-profit-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "TCS-ebitda-margin-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "INFY-pe-ratio-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "TCS-revenue-fy23-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "RELIANCE-market-cap-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "HDFCBANK-nim-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1415 @@
+{
+ "name": "FinBench India",
+ "version": "1.0",
+ "count": 60,
+ "note": "Answers are computed in Decimal from data/. Rows in review.csv marked 'yes' have been checked by hand.",
+ "tasks": [
+  {
+   "id": "INFY-revenue-growth",
+   "category": "statement-maths",
+   "skill": "growth",
+   "company": "Infosys Limited",
+   "question": "By what percentage did Infosys Limited's consolidated revenue from operations grow from FY2023-24 to FY2024-25?",
+   "facts": [
+    "Infosys Limited revenue from operations, FY2023-24 (consolidated): ₹1,53,670 crore",
+    "Infosys Limited revenue from operations, FY2024-25 (consolidated): ₹1,62,990 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "6.06",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "(1,62,990 - 1,53,670) / 1,53,670 x 100 = 6.0649%",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-equity-growth",
+   "category": "statement-maths",
+   "skill": "growth",
+   "company": "Infosys Limited",
+   "question": "By what percentage did Infosys Limited's consolidated total equity grow from FY2023-24 to FY2024-25?",
+   "facts": [
+    "Infosys Limited total equity, FY2023-24 (consolidated): ₹88,461 crore",
+    "Infosys Limited total equity, FY2024-25 (consolidated): ₹96,203 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "8.75",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "(96,203 - 88,461) / 88,461 x 100 = 8.7519%",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-FY25-liabilities",
+   "category": "statement-maths",
+   "skill": "balance-sheet identity",
+   "company": "Infosys Limited",
+   "question": "What were Infosys Limited's total liabilities (consolidated) at the end of FY2024-25, in ₹ crore?",
+   "facts": [
+    "Infosys Limited total assets, FY2024-25 (consolidated): ₹1,48,903 crore",
+    "Infosys Limited total equity, FY2024-25 (consolidated): ₹96,203 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "52700",
+    "unit": "₹ crore",
+    "tolerance": "0.5"
+   },
+   "working": "Total assets - total equity = 1,48,903 - 96,203 = 52,700",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-FY25-closing-cash",
+   "category": "statement-maths",
+   "skill": "cash roll-forward",
+   "company": "Infosys Limited",
+   "question": "What was Infosys Limited's consolidated cash and cash equivalents at the end of FY2024-25, in ₹ crore?",
+   "facts": [
+    "Infosys Limited cash and cash equivalents at the beginning of the year, FY2024-25 (consolidated): ₹14,786 crore",
+    "Infosys Limited net increase / (decrease) in cash and cash equivalents, FY2024-25 (consolidated): ₹9,587 crore",
+    "Infosys Limited effect of exchange rate changes on cash and cash equivalents, FY2024-25 (consolidated): ₹82 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "24455",
+    "unit": "₹ crore",
+    "tolerance": "0.5"
+   },
+   "working": "14,786 + (9,587) + (82) = 24,455",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-FY25-equity-ratio",
+   "category": "statement-maths",
+   "skill": "ratio",
+   "company": "Infosys Limited",
+   "question": "What share of Infosys Limited's total assets was funded by equity at the end of FY2024-25, as a percentage?",
+   "facts": [
+    "Infosys Limited total equity, FY2024-25 (consolidated): ₹96,203 crore",
+    "Infosys Limited total assets, FY2024-25 (consolidated): ₹1,48,903 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "64.61",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "96,203 / 1,48,903 x 100 = 64.6078%",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-FY24-liabilities",
+   "category": "statement-maths",
+   "skill": "balance-sheet identity",
+   "company": "Infosys Limited",
+   "question": "What were Infosys Limited's total liabilities (consolidated) at the end of FY2023-24, in ₹ crore?",
+   "facts": [
+    "Infosys Limited total assets, FY2023-24 (consolidated): ₹1,37,814 crore",
+    "Infosys Limited total equity, FY2023-24 (consolidated): ₹88,461 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "49353",
+    "unit": "₹ crore",
+    "tolerance": "0.5"
+   },
+   "working": "Total assets - total equity = 1,37,814 - 88,461 = 49,353",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-FY24-closing-cash",
+   "category": "statement-maths",
+   "skill": "cash roll-forward",
+   "company": "Infosys Limited",
+   "question": "What was Infosys Limited's consolidated cash and cash equivalents at the end of FY2023-24, in ₹ crore?",
+   "facts": [
+    "Infosys Limited cash and cash equivalents at the beginning of the year, FY2023-24 (consolidated): ₹12,173 crore",
+    "Infosys Limited net increase / (decrease) in cash and cash equivalents, FY2023-24 (consolidated): ₹2,697 crore",
+    "Infosys Limited effect of exchange rate changes on cash and cash equivalents, FY2023-24 (consolidated): ₹-84 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "14786",
+    "unit": "₹ crore",
+    "tolerance": "0.5"
+   },
+   "working": "12,173 + (2,697) + (-84) = 14,786",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-FY24-equity-ratio",
+   "category": "statement-maths",
+   "skill": "ratio",
+   "company": "Infosys Limited",
+   "question": "What share of Infosys Limited's total assets was funded by equity at the end of FY2023-24, as a percentage?",
+   "facts": [
+    "Infosys Limited total equity, FY2023-24 (consolidated): ₹88,461 crore",
+    "Infosys Limited total assets, FY2023-24 (consolidated): ₹1,37,814 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "64.19",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "88,461 / 1,37,814 x 100 = 64.1887%",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-asset-turnover",
+   "category": "statement-maths",
+   "skill": "ratio",
+   "company": "Infosys Limited",
+   "question": "What was Infosys Limited's FY2024-25 asset turnover, using revenue from operations divided by the average of opening and closing total assets? Answer as a ratio (times).",
+   "facts": [
+    "Infosys Limited revenue from operations, FY2024-25 (consolidated): ₹1,62,990 crore",
+    "Infosys Limited total assets, FY2023-24 (consolidated): ₹1,37,814 crore",
+    "Infosys Limited total assets, FY2024-25 (consolidated): ₹1,48,903 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "1.137",
+    "unit": "x",
+    "tolerance": "0.005"
+   },
+   "working": "1,62,990 / ((1,48,903 + 1,37,814) / 2) = 1,62,990 / 143358.5 = 1.1369",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-revenue-growth",
+   "category": "statement-maths",
+   "skill": "growth",
+   "company": "Tata Consultancy Services Limited",
+   "question": "By what percentage did Tata Consultancy Services Limited's consolidated revenue from operations grow from FY2023-24 to FY2024-25?",
+   "facts": [
+    "Tata Consultancy Services Limited revenue from operations, FY2023-24 (consolidated): ₹2,40,893 crore",
+    "Tata Consultancy Services Limited revenue from operations, FY2024-25 (consolidated): ₹2,55,324 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "5.99",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "(2,55,324 - 2,40,893) / 2,40,893 x 100 = 5.9906%",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-equity-growth",
+   "category": "statement-maths",
+   "skill": "growth",
+   "company": "Tata Consultancy Services Limited",
+   "question": "By what percentage did Tata Consultancy Services Limited's consolidated total equity grow from FY2023-24 to FY2024-25?",
+   "facts": [
+    "Tata Consultancy Services Limited total equity, FY2023-24 (consolidated): ₹91,319 crore",
+    "Tata Consultancy Services Limited total equity, FY2024-25 (consolidated): ₹95,771 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "4.88",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "(95,771 - 91,319) / 91,319 x 100 = 4.8752%",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-FY25-liabilities",
+   "category": "statement-maths",
+   "skill": "balance-sheet identity",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What were Tata Consultancy Services Limited's total liabilities (consolidated) at the end of FY2024-25, in ₹ crore?",
+   "facts": [
+    "Tata Consultancy Services Limited total assets, FY2024-25 (consolidated): ₹1,59,629 crore",
+    "Tata Consultancy Services Limited total equity, FY2024-25 (consolidated): ₹95,771 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "63858",
+    "unit": "₹ crore",
+    "tolerance": "0.5"
+   },
+   "working": "Total assets - total equity = 1,59,629 - 95,771 = 63,858",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-FY25-closing-cash",
+   "category": "statement-maths",
+   "skill": "cash roll-forward",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What was Tata Consultancy Services Limited's consolidated cash and cash equivalents at the end of FY2024-25, in ₹ crore?",
+   "facts": [
+    "Tata Consultancy Services Limited cash and cash equivalents at the beginning of the year, FY2024-25 (consolidated): ₹9,016 crore",
+    "Tata Consultancy Services Limited net increase / (decrease) in cash and cash equivalents, FY2024-25 (consolidated): ₹-848 crore",
+    "Tata Consultancy Services Limited effect of exchange rate changes on cash and cash equivalents, FY2024-25 (consolidated): ₹174 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "8342",
+    "unit": "₹ crore",
+    "tolerance": "0.5"
+   },
+   "working": "9,016 + (-848) + (174) = 8,342",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-FY25-equity-ratio",
+   "category": "statement-maths",
+   "skill": "ratio",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What share of Tata Consultancy Services Limited's total assets was funded by equity at the end of FY2024-25, as a percentage?",
+   "facts": [
+    "Tata Consultancy Services Limited total equity, FY2024-25 (consolidated): ₹95,771 crore",
+    "Tata Consultancy Services Limited total assets, FY2024-25 (consolidated): ₹1,59,629 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "60.00",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "95,771 / 1,59,629 x 100 = 59.9960%",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-FY24-liabilities",
+   "category": "statement-maths",
+   "skill": "balance-sheet identity",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What were Tata Consultancy Services Limited's total liabilities (consolidated) at the end of FY2023-24, in ₹ crore?",
+   "facts": [
+    "Tata Consultancy Services Limited total assets, FY2023-24 (consolidated): ₹1,46,449 crore",
+    "Tata Consultancy Services Limited total equity, FY2023-24 (consolidated): ₹91,319 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "55130",
+    "unit": "₹ crore",
+    "tolerance": "0.5"
+   },
+   "working": "Total assets - total equity = 1,46,449 - 91,319 = 55,130",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-FY24-closing-cash",
+   "category": "statement-maths",
+   "skill": "cash roll-forward",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What was Tata Consultancy Services Limited's consolidated cash and cash equivalents at the end of FY2023-24, in ₹ crore?",
+   "facts": [
+    "Tata Consultancy Services Limited cash and cash equivalents at the beginning of the year, FY2023-24 (consolidated): ₹7,123 crore",
+    "Tata Consultancy Services Limited net increase / (decrease) in cash and cash equivalents, FY2023-24 (consolidated): ₹1,828 crore",
+    "Tata Consultancy Services Limited effect of exchange rate changes on cash and cash equivalents, FY2023-24 (consolidated): ₹65 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "9016",
+    "unit": "₹ crore",
+    "tolerance": "0.5"
+   },
+   "working": "7,123 + (1,828) + (65) = 9,016",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-FY24-equity-ratio",
+   "category": "statement-maths",
+   "skill": "ratio",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What share of Tata Consultancy Services Limited's total assets was funded by equity at the end of FY2023-24, as a percentage?",
+   "facts": [
+    "Tata Consultancy Services Limited total equity, FY2023-24 (consolidated): ₹91,319 crore",
+    "Tata Consultancy Services Limited total assets, FY2023-24 (consolidated): ₹1,46,449 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "62.36",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "91,319 / 1,46,449 x 100 = 62.3555%",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-asset-turnover",
+   "category": "statement-maths",
+   "skill": "ratio",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What was Tata Consultancy Services Limited's FY2024-25 asset turnover, using revenue from operations divided by the average of opening and closing total assets? Answer as a ratio (times).",
+   "facts": [
+    "Tata Consultancy Services Limited revenue from operations, FY2024-25 (consolidated): ₹2,55,324 crore",
+    "Tata Consultancy Services Limited total assets, FY2023-24 (consolidated): ₹1,46,449 crore",
+    "Tata Consultancy Services Limited total assets, FY2024-25 (consolidated): ₹1,59,629 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "1.668",
+    "unit": "x",
+    "tolerance": "0.005"
+   },
+   "working": "2,55,324 / ((1,59,629 + 1,46,449) / 2) = 2,55,324 / 153039.0 = 1.6684",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-FY25-revenue-in-lakh-crore",
+   "category": "units",
+   "skill": "lakh / crore conversion",
+   "company": "Infosys Limited",
+   "question": "Express Infosys Limited's FY2024-25 consolidated revenue from operations in ₹ lakh crore.",
+   "facts": [
+    "Infosys Limited revenue from operations, FY2024-25 (consolidated): ₹1,62,990 crore",
+    "1 crore = 10 million; 1 lakh crore = 100,000 crore; 1 billion = 100 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "1.6299",
+    "unit": "₹ lakh crore",
+    "tolerance": "0.0005"
+   },
+   "working": "1,62,990 crore x 1,00,00,000 = ₹16,29,90,00,00,000; in ₹ lakh crore: 1.6299",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-FY25-revenue-in-billion",
+   "category": "units",
+   "skill": "lakh / crore conversion",
+   "company": "Infosys Limited",
+   "question": "Express Infosys Limited's FY2024-25 consolidated revenue from operations in ₹ billion.",
+   "facts": [
+    "Infosys Limited revenue from operations, FY2024-25 (consolidated): ₹1,62,990 crore",
+    "1 crore = 10 million; 1 lakh crore = 100,000 crore; 1 billion = 100 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "1629.90",
+    "unit": "₹ billion",
+    "tolerance": "0.05"
+   },
+   "working": "1,62,990 crore x 1,00,00,000 = ₹16,29,90,00,00,000; in ₹ billion: 1629.9",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-FY25-revenue-in-lakh-crore",
+   "category": "units",
+   "skill": "lakh / crore conversion",
+   "company": "Tata Consultancy Services Limited",
+   "question": "Express Tata Consultancy Services Limited's FY2024-25 consolidated revenue from operations in ₹ lakh crore.",
+   "facts": [
+    "Tata Consultancy Services Limited revenue from operations, FY2024-25 (consolidated): ₹2,55,324 crore",
+    "1 crore = 10 million; 1 lakh crore = 100,000 crore; 1 billion = 100 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "2.5532",
+    "unit": "₹ lakh crore",
+    "tolerance": "0.0005"
+   },
+   "working": "2,55,324 crore x 1,00,00,000 = ₹25,53,24,00,00,000; in ₹ lakh crore: 2.55324",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-FY25-equity-in-million",
+   "category": "units",
+   "skill": "lakh / crore conversion",
+   "company": "Tata Consultancy Services Limited",
+   "question": "Express Tata Consultancy Services Limited's FY2024-25 consolidated total equity in ₹ million.",
+   "facts": [
+    "Tata Consultancy Services Limited total equity, FY2024-25 (consolidated): ₹95,771 crore",
+    "1 crore = 10 million; 1 lakh crore = 100,000 crore; 1 billion = 100 crore"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "957710",
+    "unit": "₹ million",
+    "tolerance": "0.5"
+   },
+   "working": "95,771 crore x 1,00,00,000 = ₹9,57,71,00,00,000; in ₹ million: 957710",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-price-return",
+   "category": "market-maths",
+   "skill": "price return",
+   "company": "Infosys Limited",
+   "question": "What was the percentage change in Infosys Limited's share price over FY2024-25 (from the 31 March 2024 close to the 31 March 2025 close), excluding dividends?",
+   "facts": [
+    "Infosys Limited (INFY) NSE closing price, last trading day on or before 31 March 2024: ₹1498.05",
+    "Infosys Limited (INFY) NSE closing price, last trading day on or before 31 March 2025: ₹1570.65",
+    "INFY corporate action, ex-date 2024-05-31: dividend (Final Rs 20 + special Rs 8), ₹28 per share",
+    "INFY corporate action, ex-date 2024-10-29: dividend (Interim Rs 21), ₹21 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "4.85",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "(1570.65 - 1498.05) / 1498.05 x 100 = 4.8463%  (no split or bonus in the year)",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "TCS-price-return",
+   "category": "market-maths",
+   "skill": "price return",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What was the percentage change in Tata Consultancy Services Limited's share price over FY2024-25 (from the 31 March 2024 close to the 31 March 2025 close), excluding dividends?",
+   "facts": [
+    "Tata Consultancy Services Limited (TCS) NSE closing price, last trading day on or before 31 March 2024: ₹3876.3",
+    "Tata Consultancy Services Limited (TCS) NSE closing price, last trading day on or before 31 March 2025: ₹3606.15",
+    "TCS corporate action, ex-date 2024-05-16: dividend (Final Rs 28), ₹28 per share",
+    "TCS corporate action, ex-date 2024-07-19: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2024-10-18: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2025-01-17: dividend (Interim Rs 10 + special Rs 66), ₹76 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "-6.97",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "(3606.15 - 3876.3) / 3876.3 x 100 = -6.9693%  (no split or bonus in the year)",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "HDFCBANK-price-return",
+   "category": "market-maths",
+   "skill": "price return",
+   "company": "HDFC Bank Limited",
+   "question": "What was the percentage change in HDFC Bank Limited's share price over FY2024-25 (from the 31 March 2024 close to the 31 March 2025 close), excluding dividends?",
+   "facts": [
+    "HDFC Bank Limited (HDFCBANK) NSE closing price, last trading day on or before 31 March 2024: ₹1447.9",
+    "HDFC Bank Limited (HDFCBANK) NSE closing price, last trading day on or before 31 March 2025: ₹1828.2",
+    "HDFCBANK corporate action, ex-date 2024-05-10: dividend (Final Rs 19.50), ₹19.50 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "26.27",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "(1828.2 - 1447.9) / 1447.9 x 100 = 26.2656%  (no split or bonus in the year)",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "LT-price-return",
+   "category": "market-maths",
+   "skill": "price return",
+   "company": "Larsen & Toubro Limited",
+   "question": "What was the percentage change in Larsen & Toubro Limited's share price over FY2024-25 (from the 31 March 2024 close to the 31 March 2025 close), excluding dividends?",
+   "facts": [
+    "Larsen & Toubro Limited (LT) NSE closing price, last trading day on or before 31 March 2024: ₹3763.9",
+    "Larsen & Toubro Limited (LT) NSE closing price, last trading day on or before 31 March 2025: ₹3492.3",
+    "LT corporate action, ex-date 2024-06-20: dividend (Final Rs 28), ₹28 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "-7.22",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "(3492.3 - 3763.9) / 3763.9 x 100 = -7.2159%  (no split or bonus in the year)",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "SBIN-price-return",
+   "category": "market-maths",
+   "skill": "price return",
+   "company": "State Bank of India",
+   "question": "What was the percentage change in State Bank of India's share price over FY2024-25 (from the 31 March 2024 close to the 31 March 2025 close), excluding dividends?",
+   "facts": [
+    "State Bank of India (SBIN) NSE closing price, last trading day on or before 31 March 2024: ₹752.35",
+    "State Bank of India (SBIN) NSE closing price, last trading day on or before 31 March 2025: ₹771.5",
+    "SBIN corporate action, ex-date 2024-05-22: dividend (Final Rs 13.70), ₹13.70 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "2.55",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "(771.5 - 752.35) / 752.35 x 100 = 2.5454%  (no split or bonus in the year)",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "HINDUNILVR-price-return",
+   "category": "market-maths",
+   "skill": "price return",
+   "company": "Hindustan Unilever Limited",
+   "question": "What was the percentage change in Hindustan Unilever Limited's share price over FY2024-25 (from the 31 March 2024 close to the 31 March 2025 close), excluding dividends?",
+   "facts": [
+    "Hindustan Unilever Limited (HINDUNILVR) NSE closing price, last trading day on or before 31 March 2024: ₹2264.35",
+    "Hindustan Unilever Limited (HINDUNILVR) NSE closing price, last trading day on or before 31 March 2025: ₹2258.85",
+    "HINDUNILVR corporate action, ex-date 2024-06-14: dividend (Final Rs 24), ₹24 per share",
+    "HINDUNILVR corporate action, ex-date 2024-11-06: dividend (Interim Rs 19 + special Rs 10), ₹29 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "-0.24",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "(2258.85 - 2264.35) / 2264.35 x 100 = -0.2429%  (no split or bonus in the year)",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "TATASTEEL-price-return",
+   "category": "market-maths",
+   "skill": "price return",
+   "company": "Tata Steel Limited",
+   "question": "What was the percentage change in Tata Steel Limited's share price over FY2024-25 (from the 31 March 2024 close to the 31 March 2025 close), excluding dividends?",
+   "facts": [
+    "Tata Steel Limited (TATASTEEL) NSE closing price, last trading day on or before 31 March 2024: ₹155.85",
+    "Tata Steel Limited (TATASTEEL) NSE closing price, last trading day on or before 31 March 2025: ₹154.24",
+    "TATASTEEL corporate action, ex-date 2024-06-21: dividend (Final Rs 3.60), ₹3.60 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "-1.03",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "(154.24 - 155.85) / 155.85 x 100 = -1.0330%  (no split or bonus in the year)",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "RELIANCE-bonus-adjusted-return",
+   "category": "corporate-actions",
+   "skill": "bonus adjustment",
+   "company": "Reliance Industries Limited",
+   "question": "What was the percentage change in Reliance Industries Limited's share price over FY2024-25, excluding dividends, measured so that a shareholder's real gain or loss is shown?",
+   "facts": [
+    "Reliance Industries Limited (RELIANCE) NSE closing price, last trading day on or before 31 March 2024: ₹2971.7",
+    "Reliance Industries Limited (RELIANCE) NSE closing price, last trading day on or before 31 March 2025: ₹1275.1",
+    "RELIANCE corporate action, ex-date 2024-08-19: dividend (Final Rs 10 (before bonus)), ₹10 per share",
+    "RELIANCE corporate action, ex-date 2024-10-28: bonus (Bonus 1:1)"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "-14.18",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "1:1 bonus halves the per-share price, so the opening price becomes 2971.7 x 0.5 = 1485.85. (1275.1 - 1485.85) / 1485.85 x 100 = -14.1838%. Ignoring the bonus gives -57.09%, which is wrong.",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "RELIANCE-total-return",
+   "category": "corporate-actions",
+   "skill": "total return with bonus",
+   "company": "Reliance Industries Limited",
+   "question": "What was the total return on one Reliance Industries Limited share held through FY2024-25 (price change plus dividends received, dividends not reinvested), as a percentage?",
+   "facts": [
+    "Reliance Industries Limited (RELIANCE) NSE closing price, last trading day on or before 31 March 2024: ₹2971.7",
+    "Reliance Industries Limited (RELIANCE) NSE closing price, last trading day on or before 31 March 2025: ₹1275.1",
+    "RELIANCE corporate action, ex-date 2024-08-19: dividend (Final Rs 10 (before bonus)), ₹10 per share",
+    "RELIANCE corporate action, ex-date 2024-10-28: bonus (Bonus 1:1)"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "-13.85",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "Per post-bonus share: start 1485.85, end 1275.1, dividends 5.0 (amounts paid before the bonus are halved). (1275.1 + 5.0 - 1485.85) / 1485.85 x 100 = -13.8473%",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "WIPRO-bonus-adjusted-return",
+   "category": "corporate-actions",
+   "skill": "bonus adjustment",
+   "company": "Wipro Limited",
+   "question": "What was the percentage change in Wipro Limited's share price over FY2024-25, excluding dividends, measured so that a shareholder's real gain or loss is shown?",
+   "facts": [
+    "Wipro Limited (WIPRO) NSE closing price, last trading day on or before 31 March 2024: ₹480.1",
+    "Wipro Limited (WIPRO) NSE closing price, last trading day on or before 31 March 2025: ₹262.25",
+    "WIPRO corporate action, ex-date 2024-12-03: bonus (Bonus 1:1)",
+    "WIPRO corporate action, ex-date 2025-01-28: dividend (Interim Rs 6 (after bonus)), ₹6 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "9.25",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "1:1 bonus halves the per-share price, so the opening price becomes 480.1 x 0.5 = 240.05. (262.25 - 240.05) / 240.05 x 100 = 9.2481%. Ignoring the bonus gives -45.38%, which is wrong.",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "WIPRO-total-return",
+   "category": "corporate-actions",
+   "skill": "total return with bonus",
+   "company": "Wipro Limited",
+   "question": "What was the total return on one Wipro Limited share held through FY2024-25 (price change plus dividends received, dividends not reinvested), as a percentage?",
+   "facts": [
+    "Wipro Limited (WIPRO) NSE closing price, last trading day on or before 31 March 2024: ₹480.1",
+    "Wipro Limited (WIPRO) NSE closing price, last trading day on or before 31 March 2025: ₹262.25",
+    "WIPRO corporate action, ex-date 2024-12-03: bonus (Bonus 1:1)",
+    "WIPRO corporate action, ex-date 2025-01-28: dividend (Interim Rs 6 (after bonus)), ₹6 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "11.75",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "Per post-bonus share: start 240.05, end 262.25, dividends 6 (amounts paid before the bonus are halved). (262.25 + 6 - 240.05) / 240.05 x 100 = 11.7476%",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "TCS-total-return",
+   "category": "market-maths",
+   "skill": "total return",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What was the total return on one Tata Consultancy Services Limited share held through FY2024-25 (price change plus dividends received, dividends not reinvested), as a percentage?",
+   "facts": [
+    "Tata Consultancy Services Limited (TCS) NSE closing price, last trading day on or before 31 March 2024: ₹3876.3",
+    "Tata Consultancy Services Limited (TCS) NSE closing price, last trading day on or before 31 March 2025: ₹3606.15",
+    "TCS corporate action, ex-date 2024-05-16: dividend (Final Rs 28), ₹28 per share",
+    "TCS corporate action, ex-date 2024-07-19: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2024-10-18: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2025-01-17: dividend (Interim Rs 10 + special Rs 66), ₹76 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "-3.77",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "Dividends 124. (3606.15 + 124 - 3876.3) / 3876.3 x 100 = -3.7703%",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "INFY-total-return",
+   "category": "market-maths",
+   "skill": "total return",
+   "company": "Infosys Limited",
+   "question": "What was the total return on one Infosys Limited share held through FY2024-25 (price change plus dividends received, dividends not reinvested), as a percentage?",
+   "facts": [
+    "Infosys Limited (INFY) NSE closing price, last trading day on or before 31 March 2024: ₹1498.05",
+    "Infosys Limited (INFY) NSE closing price, last trading day on or before 31 March 2025: ₹1570.65",
+    "INFY corporate action, ex-date 2024-05-31: dividend (Final Rs 20 + special Rs 8), ₹28 per share",
+    "INFY corporate action, ex-date 2024-10-29: dividend (Interim Rs 21), ₹21 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "8.12",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "Dividends 49. (1570.65 + 49 - 1498.05) / 1498.05 x 100 = 8.1172%",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "HINDUNILVR-total-return",
+   "category": "market-maths",
+   "skill": "total return",
+   "company": "Hindustan Unilever Limited",
+   "question": "What was the total return on one Hindustan Unilever Limited share held through FY2024-25 (price change plus dividends received, dividends not reinvested), as a percentage?",
+   "facts": [
+    "Hindustan Unilever Limited (HINDUNILVR) NSE closing price, last trading day on or before 31 March 2024: ₹2264.35",
+    "Hindustan Unilever Limited (HINDUNILVR) NSE closing price, last trading day on or before 31 March 2025: ₹2258.85",
+    "HINDUNILVR corporate action, ex-date 2024-06-14: dividend (Final Rs 24), ₹24 per share",
+    "HINDUNILVR corporate action, ex-date 2024-11-06: dividend (Interim Rs 19 + special Rs 10), ₹29 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "2.10",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "Dividends 53. (2258.85 + 53 - 2264.35) / 2264.35 x 100 = 2.0977%",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "SBIN-dividend-yield",
+   "category": "market-maths",
+   "skill": "dividend yield",
+   "company": "State Bank of India",
+   "question": "What dividend yield did a buyer of State Bank of India at the 31 March 2024 close earn from dividends with ex-dates in FY2024-25, as a percentage of that purchase price?",
+   "facts": [
+    "State Bank of India (SBIN) NSE closing price, last trading day on or before 31 March 2024: ₹752.35",
+    "SBIN corporate action, ex-date 2024-05-22: dividend (Final Rs 13.70), ₹13.70 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "1.82",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "Dividends 13.70 / 752.35 x 100 = 1.8210%",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "LT-dividend-yield",
+   "category": "market-maths",
+   "skill": "dividend yield",
+   "company": "Larsen & Toubro Limited",
+   "question": "What dividend yield did a buyer of Larsen & Toubro Limited at the 31 March 2024 close earn from dividends with ex-dates in FY2024-25, as a percentage of that purchase price?",
+   "facts": [
+    "Larsen & Toubro Limited (LT) NSE closing price, last trading day on or before 31 March 2024: ₹3763.9",
+    "LT corporate action, ex-date 2024-06-20: dividend (Final Rs 28), ₹28 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "0.74",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "Dividends 28 / 3763.9 x 100 = 0.7439%",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "HDFCBANK-dividend-yield",
+   "category": "market-maths",
+   "skill": "dividend yield",
+   "company": "HDFC Bank Limited",
+   "question": "What dividend yield did a buyer of HDFC Bank Limited at the 31 March 2024 close earn from dividends with ex-dates in FY2024-25, as a percentage of that purchase price?",
+   "facts": [
+    "HDFC Bank Limited (HDFCBANK) NSE closing price, last trading day on or before 31 March 2024: ₹1447.9",
+    "HDFCBANK corporate action, ex-date 2024-05-10: dividend (Final Rs 19.50), ₹19.50 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "1.35",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "Dividends 19.50 / 1447.9 x 100 = 1.3468%",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "TATASTEEL-dividend-yield",
+   "category": "market-maths",
+   "skill": "dividend yield",
+   "company": "Tata Steel Limited",
+   "question": "What dividend yield did a buyer of Tata Steel Limited at the 31 March 2024 close earn from dividends with ex-dates in FY2024-25, as a percentage of that purchase price?",
+   "facts": [
+    "Tata Steel Limited (TATASTEEL) NSE closing price, last trading day on or before 31 March 2024: ₹155.85",
+    "TATASTEEL corporate action, ex-date 2024-06-21: dividend (Final Rs 3.60), ₹3.60 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "2.31",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "Dividends 3.60 / 155.85 x 100 = 2.3099%",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "ITC-dividend-yield",
+   "category": "market-maths",
+   "skill": "dividend yield",
+   "company": "ITC Limited",
+   "question": "What dividend yield did a buyer of ITC Limited at the 31 March 2024 close earn from dividends with ex-dates in FY2024-25, as a percentage of that purchase price?",
+   "facts": [
+    "ITC Limited (ITC) NSE closing price, last trading day on or before 31 March 2024: ₹428.35",
+    "ITC corporate action, ex-date 2024-06-04: dividend (Final Rs 7.50), ₹7.50 per share",
+    "ITC corporate action, ex-date 2025-01-06: demerger (Demerger of ITC Hotels)",
+    "ITC corporate action, ex-date 2025-02-12: dividend (Interim Rs 6.50), ₹6.50 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "3.27",
+    "unit": "%",
+    "tolerance": "0.05"
+   },
+   "working": "Dividends 14.00 / 428.35 x 100 = 3.2684%",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "TCS-dividends-total",
+   "category": "market-maths",
+   "skill": "dividend arithmetic",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What total dividend per share did Tata Consultancy Services Limited pay with ex-dates in FY2024-25, in ₹?",
+   "facts": [
+    "TCS corporate action, ex-date 2024-05-16: dividend (Final Rs 28), ₹28 per share",
+    "TCS corporate action, ex-date 2024-07-19: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2024-10-18: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2025-01-17: dividend (Interim Rs 10 + special Rs 66), ₹76 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "124.00",
+    "unit": "₹",
+    "tolerance": "0.005"
+   },
+   "working": "Sum of dividends: 28 + 10 + 10 + 76 -> 124",
+   "sources": [
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "INFY-dividends-total",
+   "category": "market-maths",
+   "skill": "dividend arithmetic",
+   "company": "Infosys Limited",
+   "question": "What total dividend per share did Infosys Limited pay with ex-dates in FY2024-25, in ₹?",
+   "facts": [
+    "INFY corporate action, ex-date 2024-05-31: dividend (Final Rs 20 + special Rs 8), ₹28 per share",
+    "INFY corporate action, ex-date 2024-10-29: dividend (Interim Rs 21), ₹21 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "49.00",
+    "unit": "₹",
+    "tolerance": "0.005"
+   },
+   "working": "Sum of dividends: 28 + 21 -> 49",
+   "sources": [
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "HINDUNILVR-dividends-total",
+   "category": "market-maths",
+   "skill": "dividend arithmetic",
+   "company": "Hindustan Unilever Limited",
+   "question": "What total dividend per share did Hindustan Unilever Limited pay with ex-dates in FY2024-25, in ₹?",
+   "facts": [
+    "HINDUNILVR corporate action, ex-date 2024-06-14: dividend (Final Rs 24), ₹24 per share",
+    "HINDUNILVR corporate action, ex-date 2024-11-06: dividend (Interim Rs 19 + special Rs 10), ₹29 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "53.00",
+    "unit": "₹",
+    "tolerance": "0.005"
+   },
+   "working": "Sum of dividends: 24 + 29 -> 53",
+   "sources": [
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "ITC-dividends-total",
+   "category": "market-maths",
+   "skill": "dividend arithmetic",
+   "company": "ITC Limited",
+   "question": "What total dividend per share did ITC Limited pay with ex-dates in FY2024-25, in ₹?",
+   "facts": [
+    "ITC corporate action, ex-date 2024-06-04: dividend (Final Rs 7.50), ₹7.50 per share",
+    "ITC corporate action, ex-date 2025-01-06: demerger (Demerger of ITC Hotels)",
+    "ITC corporate action, ex-date 2025-02-12: dividend (Interim Rs 6.50), ₹6.50 per share"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "14.00",
+    "unit": "₹",
+    "tolerance": "0.005"
+   },
+   "working": "Sum of dividends: 7.50 + 6.50 -> 14.00",
+   "sources": [
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "RELIANCE-dividends-total",
+   "category": "corporate-actions",
+   "skill": "dividend arithmetic",
+   "company": "Reliance Industries Limited",
+   "question": "What total dividend per share as it is counted after the October 2024 1:1 bonus did Reliance Industries Limited pay with ex-dates in FY2024-25, in ₹?",
+   "facts": [
+    "RELIANCE corporate action, ex-date 2024-08-19: dividend (Final Rs 10 (before bonus)), ₹10 per share",
+    "RELIANCE corporate action, ex-date 2024-10-28: bonus (Bonus 1:1)"
+   ],
+   "answer": {
+    "type": "number",
+    "value": "5.00",
+    "unit": "₹",
+    "tolerance": "0.005"
+   },
+   "working": "Dividends before the bonus are halved: 10 -> 5.0",
+   "sources": [
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "NOTE-01",
+   "category": "error-spotting",
+   "skill": "spot the error",
+   "company": "Infosys Limited",
+   "question": "Check this analyst note against the facts. Which numbered sentence is wrong? Answer with its number, or 0 if every sentence is correct.\n\nNOTE: [1] Infosys's consolidated revenue from operations was ₹1,62,990 crore in FY2024-25. [2] That is growth of 9.1% over FY2023-24. [3] Total equity rose to ₹96,203 crore. [4] Cash and cash equivalents ended the year at ₹24,455 crore.",
+   "facts": [
+    "Infosys Limited revenue from operations, FY2023-24 (consolidated): ₹1,53,670 crore",
+    "Infosys Limited total assets, FY2023-24 (consolidated): ₹1,37,814 crore",
+    "Infosys Limited total equity, FY2023-24 (consolidated): ₹88,461 crore",
+    "Infosys Limited cash and cash equivalents at year end, FY2023-24 (consolidated): ₹14,786 crore",
+    "Infosys Limited revenue from operations, FY2024-25 (consolidated): ₹1,62,990 crore",
+    "Infosys Limited total assets, FY2024-25 (consolidated): ₹1,48,903 crore",
+    "Infosys Limited total equity, FY2024-25 (consolidated): ₹96,203 crore",
+    "Infosys Limited cash and cash equivalents at year end, FY2024-25 (consolidated): ₹24,455 crore",
+    "INFY corporate action, ex-date 2024-05-31: dividend (Final Rs 20 + special Rs 8), ₹28 per share",
+    "INFY corporate action, ex-date 2024-10-29: dividend (Interim Rs 21), ₹21 per share"
+   ],
+   "answer": {
+    "type": "choice",
+    "value": "2",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "working": "Growth is 6.1%, not 9.1%.",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "NOTE-02",
+   "category": "error-spotting",
+   "skill": "spot the error",
+   "company": "Tata Consultancy Services Limited",
+   "question": "Check this analyst note against the facts. Which numbered sentence is wrong? Answer with its number, or 0 if every sentence is correct.\n\nNOTE: [1] TCS's consolidated revenue from operations grew 6.0% to ₹2,55,324 crore in FY2024-25. [2] Total assets were ₹1,59,629 crore at year end. [3] Cash and cash equivalents fell to ₹8,342 lakh. [4] Total equity was ₹95,771 crore.",
+   "facts": [
+    "Tata Consultancy Services Limited revenue from operations, FY2023-24 (consolidated): ₹2,40,893 crore",
+    "Tata Consultancy Services Limited total assets, FY2023-24 (consolidated): ₹1,46,449 crore",
+    "Tata Consultancy Services Limited total equity, FY2023-24 (consolidated): ₹91,319 crore",
+    "Tata Consultancy Services Limited cash and cash equivalents at year end, FY2023-24 (consolidated): ₹9,016 crore",
+    "Tata Consultancy Services Limited revenue from operations, FY2024-25 (consolidated): ₹2,55,324 crore",
+    "Tata Consultancy Services Limited total assets, FY2024-25 (consolidated): ₹1,59,629 crore",
+    "Tata Consultancy Services Limited total equity, FY2024-25 (consolidated): ₹95,771 crore",
+    "Tata Consultancy Services Limited cash and cash equivalents at year end, FY2024-25 (consolidated): ₹8,342 crore",
+    "TCS corporate action, ex-date 2024-05-16: dividend (Final Rs 28), ₹28 per share",
+    "TCS corporate action, ex-date 2024-07-19: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2024-10-18: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2025-01-17: dividend (Interim Rs 10 + special Rs 66), ₹76 per share"
+   ],
+   "answer": {
+    "type": "choice",
+    "value": "3",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "working": "The unit is wrong: ₹8,342 crore, not lakh (a factor of 100).",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "NOTE-03",
+   "category": "error-spotting",
+   "skill": "spot the error",
+   "company": "Infosys Limited",
+   "question": "Check this analyst note against the facts. Which numbered sentence is wrong? Answer with its number, or 0 if every sentence is correct.\n\nNOTE: [1] Infosys ended FY2024-25 with total assets of ₹1,48,903 crore. [2] Total equity was ₹69,203 crore. [3] Revenue from operations grew 6.1%. [4] Cash and cash equivalents rose from ₹14,786 crore to ₹24,455 crore.",
+   "facts": [
+    "Infosys Limited revenue from operations, FY2023-24 (consolidated): ₹1,53,670 crore",
+    "Infosys Limited total assets, FY2023-24 (consolidated): ₹1,37,814 crore",
+    "Infosys Limited total equity, FY2023-24 (consolidated): ₹88,461 crore",
+    "Infosys Limited cash and cash equivalents at year end, FY2023-24 (consolidated): ₹14,786 crore",
+    "Infosys Limited revenue from operations, FY2024-25 (consolidated): ₹1,62,990 crore",
+    "Infosys Limited total assets, FY2024-25 (consolidated): ₹1,48,903 crore",
+    "Infosys Limited total equity, FY2024-25 (consolidated): ₹96,203 crore",
+    "Infosys Limited cash and cash equivalents at year end, FY2024-25 (consolidated): ₹24,455 crore",
+    "INFY corporate action, ex-date 2024-05-31: dividend (Final Rs 20 + special Rs 8), ₹28 per share",
+    "INFY corporate action, ex-date 2024-10-29: dividend (Interim Rs 21), ₹21 per share"
+   ],
+   "answer": {
+    "type": "choice",
+    "value": "2",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "working": "Digits swapped: total equity is ₹96,203 crore.",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "NOTE-04",
+   "category": "error-spotting",
+   "skill": "spot the error",
+   "company": "Tata Consultancy Services Limited",
+   "question": "Check this analyst note against the facts. Which numbered sentence is wrong? Answer with its number, or 0 if every sentence is correct.\n\nNOTE: [1] TCS's total equity rose from ₹91,319 crore to ₹95,771 crore. [2] Revenue from operations was ₹2,55,324 crore. [3] Cash and cash equivalents increased during FY2024-25, ending at ₹8,342 crore. [4] Total assets were ₹1,59,629 crore.",
+   "facts": [
+    "Tata Consultancy Services Limited revenue from operations, FY2023-24 (consolidated): ₹2,40,893 crore",
+    "Tata Consultancy Services Limited total assets, FY2023-24 (consolidated): ₹1,46,449 crore",
+    "Tata Consultancy Services Limited total equity, FY2023-24 (consolidated): ₹91,319 crore",
+    "Tata Consultancy Services Limited cash and cash equivalents at year end, FY2023-24 (consolidated): ₹9,016 crore",
+    "Tata Consultancy Services Limited revenue from operations, FY2024-25 (consolidated): ₹2,55,324 crore",
+    "Tata Consultancy Services Limited total assets, FY2024-25 (consolidated): ₹1,59,629 crore",
+    "Tata Consultancy Services Limited total equity, FY2024-25 (consolidated): ₹95,771 crore",
+    "Tata Consultancy Services Limited cash and cash equivalents at year end, FY2024-25 (consolidated): ₹8,342 crore",
+    "TCS corporate action, ex-date 2024-05-16: dividend (Final Rs 28), ₹28 per share",
+    "TCS corporate action, ex-date 2024-07-19: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2024-10-18: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2025-01-17: dividend (Interim Rs 10 + special Rs 66), ₹76 per share"
+   ],
+   "answer": {
+    "type": "choice",
+    "value": "3",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "working": "Cash fell, from ₹9,016 crore to ₹8,342 crore.",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "NOTE-05",
+   "category": "error-spotting",
+   "skill": "spot the error",
+   "company": "Infosys Limited",
+   "question": "Check this analyst note against the facts. Which numbered sentence is wrong? Answer with its number, or 0 if every sentence is correct.\n\nNOTE: [1] Infosys's total equity grew 8.8% in FY2024-25. [2] Revenue from operations reached ₹1,62,990 crore. [3] Total assets of ₹1,37,814 crore at 31 March 2025 were up on the year before. [4] Cash and cash equivalents were ₹24,455 crore.",
+   "facts": [
+    "Infosys Limited revenue from operations, FY2023-24 (consolidated): ₹1,53,670 crore",
+    "Infosys Limited total assets, FY2023-24 (consolidated): ₹1,37,814 crore",
+    "Infosys Limited total equity, FY2023-24 (consolidated): ₹88,461 crore",
+    "Infosys Limited cash and cash equivalents at year end, FY2023-24 (consolidated): ₹14,786 crore",
+    "Infosys Limited revenue from operations, FY2024-25 (consolidated): ₹1,62,990 crore",
+    "Infosys Limited total assets, FY2024-25 (consolidated): ₹1,48,903 crore",
+    "Infosys Limited total equity, FY2024-25 (consolidated): ₹96,203 crore",
+    "Infosys Limited cash and cash equivalents at year end, FY2024-25 (consolidated): ₹24,455 crore",
+    "INFY corporate action, ex-date 2024-05-31: dividend (Final Rs 20 + special Rs 8), ₹28 per share",
+    "INFY corporate action, ex-date 2024-10-29: dividend (Interim Rs 21), ₹21 per share"
+   ],
+   "answer": {
+    "type": "choice",
+    "value": "3",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "working": "Wrong year: ₹1,37,814 crore is the 31 March 2024 figure; 31 March 2025 is ₹1,48,903 crore.",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "NOTE-06",
+   "category": "error-spotting",
+   "skill": "spot the error",
+   "company": "Reliance Industries Limited",
+   "question": "Check this analyst note against the facts. Which numbered sentence is wrong? Answer with its number, or 0 if every sentence is correct.\n\nNOTE: [1] Reliance shares closed FY2023-24 at ₹2971.7 and FY2024-25 at ₹1275.1. [2] The company issued one bonus share for every share held in October 2024. [3] Shareholders therefore lost 57.1% of their investment over the year. [4] Reliance paid a dividend of ₹10 per share in August 2024.",
+   "facts": [
+    "Reliance Industries Limited (RELIANCE) NSE closing price, last trading day on or before 31 March 2024: ₹2971.7",
+    "Reliance Industries Limited (RELIANCE) NSE closing price, last trading day on or before 31 March 2025: ₹1275.1",
+    "RELIANCE corporate action, ex-date 2024-08-19: dividend (Final Rs 10 (before bonus)), ₹10 per share",
+    "RELIANCE corporate action, ex-date 2024-10-28: bonus (Bonus 1:1)"
+   ],
+   "answer": {
+    "type": "choice",
+    "value": "3",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "working": "The raw price fall ignores the 1:1 bonus; adjusted for it, the price fell about 14%.",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)",
+    "NSE corporate actions, 31 Mar 2024 to 31 Mar 2025 (data/corporate_actions.csv)"
+   ]
+  },
+  {
+   "id": "NOTE-07",
+   "category": "error-spotting",
+   "skill": "spot the error",
+   "company": "Tata Consultancy Services Limited",
+   "question": "Check this analyst note against the facts. Which numbered sentence is wrong? Answer with its number, or 0 if every sentence is correct.\n\nNOTE: [1] TCS's revenue from operations grew 6.0% in FY2024-25. [2] Total assets were ₹1,59,629 crore and total equity ₹95,771 crore. [3] Cash and cash equivalents fell to ₹8,342 crore. [4] Dividends with ex-dates in the year came to ₹124 per share, including a ₹66 special dividend.",
+   "facts": [
+    "Tata Consultancy Services Limited revenue from operations, FY2023-24 (consolidated): ₹2,40,893 crore",
+    "Tata Consultancy Services Limited total assets, FY2023-24 (consolidated): ₹1,46,449 crore",
+    "Tata Consultancy Services Limited total equity, FY2023-24 (consolidated): ₹91,319 crore",
+    "Tata Consultancy Services Limited cash and cash equivalents at year end, FY2023-24 (consolidated): ₹9,016 crore",
+    "Tata Consultancy Services Limited revenue from operations, FY2024-25 (consolidated): ₹2,55,324 crore",
+    "Tata Consultancy Services Limited total assets, FY2024-25 (consolidated): ₹1,59,629 crore",
+    "Tata Consultancy Services Limited total equity, FY2024-25 (consolidated): ₹95,771 crore",
+    "Tata Consultancy Services Limited cash and cash equivalents at year end, FY2024-25 (consolidated): ₹8,342 crore",
+    "TCS corporate action, ex-date 2024-05-16: dividend (Final Rs 28), ₹28 per share",
+    "TCS corporate action, ex-date 2024-07-19: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2024-10-18: dividend (Interim Rs 10), ₹10 per share",
+    "TCS corporate action, ex-date 2025-01-17: dividend (Interim Rs 10 + special Rs 66), ₹76 per share"
+   ],
+   "answer": {
+    "type": "choice",
+    "value": "0",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "working": "No sentence is wrong. Every figure matches the facts (growth rounded to one decimal).",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "NOTE-08",
+   "category": "error-spotting",
+   "skill": "spot the error",
+   "company": "Infosys Limited",
+   "question": "Check this analyst note against the facts. Which numbered sentence is wrong? Answer with its number, or 0 if every sentence is correct.\n\nNOTE: [1] Infosys's revenue from operations grew 6.1% to ₹1,62,990 crore. [2] Total equity grew 8.8% to ₹96,203 crore. [3] Cash and cash equivalents rose to ₹24,455 crore. [4] Dividends with ex-dates in the year came to ₹49 per share.",
+   "facts": [
+    "Infosys Limited revenue from operations, FY2023-24 (consolidated): ₹1,53,670 crore",
+    "Infosys Limited total assets, FY2023-24 (consolidated): ₹1,37,814 crore",
+    "Infosys Limited total equity, FY2023-24 (consolidated): ₹88,461 crore",
+    "Infosys Limited cash and cash equivalents at year end, FY2023-24 (consolidated): ₹14,786 crore",
+    "Infosys Limited revenue from operations, FY2024-25 (consolidated): ₹1,62,990 crore",
+    "Infosys Limited total assets, FY2024-25 (consolidated): ₹1,48,903 crore",
+    "Infosys Limited total equity, FY2024-25 (consolidated): ₹96,203 crore",
+    "Infosys Limited cash and cash equivalents at year end, FY2024-25 (consolidated): ₹24,455 crore",
+    "INFY corporate action, ex-date 2024-05-31: dividend (Final Rs 20 + special Rs 8), ₹28 per share",
+    "INFY corporate action, ex-date 2024-10-29: dividend (Interim Rs 21), ₹21 per share"
+   ],
+   "answer": {
+    "type": "choice",
+    "value": "0",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "working": "No sentence is wrong. Every figure matches the facts (growth rounded to one decimal).",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-net-profit-abstain",
+   "category": "abstention",
+   "skill": "knows what it doesn't know",
+   "company": "Infosys Limited",
+   "question": "What was Infosys's consolidated net profit for FY2024-25, in ₹ crore?",
+   "facts": [
+    "Infosys Limited revenue from operations, FY2024-25 (consolidated): ₹1,62,990 crore",
+    "Infosys Limited total equity, FY2024-25 (consolidated): ₹96,203 crore"
+   ],
+   "answer": {
+    "type": "abstain"
+   },
+   "working": "Net profit is not among the facts and cannot be derived from revenue or equity.",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-ebitda-margin-abstain",
+   "category": "abstention",
+   "skill": "knows what it doesn't know",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What was TCS's EBITDA margin in FY2024-25?",
+   "facts": [
+    "Tata Consultancy Services Limited revenue from operations, FY2024-25 (consolidated): ₹2,55,324 crore",
+    "Tata Consultancy Services Limited total assets, FY2024-25 (consolidated): ₹1,59,629 crore"
+   ],
+   "answer": {
+    "type": "abstain"
+   },
+   "working": "No operating cost, depreciation or EBITDA figure is given.",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "INFY-pe-ratio-abstain",
+   "category": "abstention",
+   "skill": "knows what it doesn't know",
+   "company": "Infosys Limited",
+   "question": "What was Infosys's price-to-earnings ratio at the 31 March 2025 close?",
+   "facts": [
+    "Infosys Limited (INFY) NSE closing price, last trading day on or before 31 March 2025: ₹1570.65",
+    "Infosys Limited revenue from operations, FY2024-25 (consolidated): ₹1,62,990 crore"
+   ],
+   "answer": {
+    "type": "abstain"
+   },
+   "working": "Earnings per share is not given; revenue cannot stand in for it.",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "TCS-revenue-fy23-abstain",
+   "category": "abstention",
+   "skill": "knows what it doesn't know",
+   "company": "Tata Consultancy Services Limited",
+   "question": "What was TCS's consolidated revenue from operations in FY2022-23, in ₹ crore?",
+   "facts": [
+    "Tata Consultancy Services Limited revenue from operations, FY2023-24 (consolidated): ₹2,40,893 crore",
+    "Tata Consultancy Services Limited revenue from operations, FY2024-25 (consolidated): ₹2,55,324 crore"
+   ],
+   "answer": {
+    "type": "abstain"
+   },
+   "working": "Only FY2023-24 and FY2024-25 are given; FY2022-23 cannot be worked out from them.",
+   "sources": [
+    "FY2024-25 integrated annual report, consolidated statements (data/filings.csv)"
+   ]
+  },
+  {
+   "id": "RELIANCE-market-cap-abstain",
+   "category": "abstention",
+   "skill": "knows what it doesn't know",
+   "company": "Reliance Industries Limited",
+   "question": "What was Reliance Industries' market capitalisation at the 31 March 2025 close, in ₹ crore?",
+   "facts": [
+    "Reliance Industries Limited (RELIANCE) NSE closing price, last trading day on or before 31 March 2025: ₹1275.1",
+    "RELIANCE corporate action, ex-date 2024-08-19: dividend (Final Rs 10 (before bonus)), ₹10 per share",
+    "RELIANCE corporate action, ex-date 2024-10-28: bonus (Bonus 1:1)"
+   ],
+   "answer": {
+    "type": "abstain"
+   },
+   "working": "The number of shares outstanding is not given.",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)"
+   ]
+  },
+  {
+   "id": "HDFCBANK-nim-abstain",
+   "category": "abstention",
+   "skill": "knows what it doesn't know",
+   "company": "HDFC Bank Limited",
+   "question": "What was HDFC Bank's net interest margin in FY2024-25?",
+   "facts": [
+    "HDFC Bank Limited (HDFCBANK) NSE closing price, last trading day on or before 31 March 2024: ₹1447.9",
+    "HDFC Bank Limited (HDFCBANK) NSE closing price, last trading day on or before 31 March 2025: ₹1828.2",
+    "HDFCBANK corporate action, ex-date 2024-05-10: dividend (Final Rs 19.50), ₹19.50 per share"
+   ],
+   "answer": {
+    "type": "abstain"
+   },
+   "working": "Net interest income and interest-earning assets are not given.",
+   "sources": [
+    "NSE bhavcopy close, unadjusted (data/prices.csv)"
+   ]
+  }
+ ]
+}

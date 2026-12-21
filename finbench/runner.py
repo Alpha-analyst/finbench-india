@@ -1,0 +1,81 @@
+"""Runs a model over the task set and saves every reply, so any score can be traced to the raw answer."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+from collections.abc import Callable
+from pathlib import Path
+
+from .models import Model
+from .scoring import mark, summarise
+
+ROOT = Path(__file__).resolve().parent.parent
+TASKS_FILE = ROOT / "tasks" / "tasks.json"
+RESULTS = ROOT / "results"
+
+
+def load_tasks(path: Path = TASKS_FILE) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def slug(spec: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", spec).strip("_")
+
+
+def run(model: Model, bench: dict | None = None, out_dir: Path = RESULTS, only: str | None = None,
+        progress: Callable[[int, int, str, str], None] | None = None) -> dict:
+    bench = bench or load_tasks()
+    tasks = [t for t in bench["tasks"] if not only or t["category"] == only or t["id"] == only]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{slug(model.spec)}.json"
+    previous = {}
+    if path.exists() and not model.is_baseline:            # resume: keep answers already given to unchanged tasks
+        old = json.loads(path.read_text(encoding="utf-8"))
+        if old.get("bench_version") == bench["version"]:
+            previous = {r["id"]: r for r in old["replies"] if r["mark"]["outcome"] != "invalid"}
+    replies = []
+    for i, t in enumerate(tasks, 1):
+        if t["id"] in previous:
+            r = previous[t["id"]]
+        else:
+            rep = model.ask(t)
+            r = {"id": t["id"], "answer": rep.answer, "reasoning": rep.reasoning, "raw": rep.raw,
+                 "mark": mark(t, rep.answer, rep.error)}
+        replies.append(r)
+        if progress:
+            progress(i, len(tasks), t["id"], r["mark"]["outcome"])
+    marks = {r["id"]: r["mark"] for r in replies}
+    result = {
+        "model": model.spec,
+        "kind": "baseline" if model.is_baseline else ("local" if model.kind == "ollama" else "api"),
+        "bench": bench["name"], "bench_version": bench["version"],
+        "run_at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%d %H:%M UTC"),
+        "complete": len(tasks) == len(bench["tasks"]),
+        "summary": summarise(tasks, marks),
+        "replies": replies,
+    }
+    path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    result["path"] = str(path)
+    return result
+
+
+def rescore(path: Path, bench: dict | None = None) -> dict:
+    """Mark saved replies again, e.g. after a key correction, without asking the model."""
+    bench = bench or load_tasks()
+    by_id = {t["id"]: t for t in bench["tasks"]}
+    res = json.loads(path.read_text(encoding="utf-8"))
+    kept = [r for r in res["replies"] if r["id"] in by_id]
+    for r in kept:
+        if r["mark"]["outcome"] != "invalid":
+            r["mark"] = mark(by_id[r["id"]], r["answer"])
+    res["replies"] = kept
+    res["summary"] = summarise([by_id[r["id"]] for r in kept], {r["id"]: r["mark"] for r in kept})
+    res["bench_version"] = bench["version"]
+    path.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return res
+
+
+def load_results(out_dir: Path = RESULTS) -> list[dict]:
+    rows = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out_dir.glob("*.json"))]
+    return sorted(rows, key=lambda r: (r["kind"] == "baseline", -r["summary"]["accuracy"]))
