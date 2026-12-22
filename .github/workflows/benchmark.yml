@@ -5,13 +5,18 @@ on:
   workflow_dispatch:
     inputs:
       models:
-        description: Ollama models, as a JSON list
+        description: Ollama models, as a JSON list ([] to score nothing and only collect)
         default: '["llama3.2:3b", "gemma3:4b", "qwen2.5:7b"]'
+      collect_runs:
+        description: IDs of earlier runs whose saved scores should be collected too, separated by spaces
+        default: ""
 permissions:
   contents: write
+  actions: read
 concurrency: { group: benchmark }
 jobs:
   score:
+    if: ${{ inputs.models != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -21,8 +26,8 @@ jobs:
     env:
       MODEL: ${{ matrix.model }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - run: pip install -e .
       - name: Install Ollama
@@ -39,15 +44,15 @@ jobs:
           rm -f results/*.json
           finbench run "ollama:$MODEL"
           echo "artifact=result-$(echo "$MODEL" | tr -c 'A-Za-z0-9.\n' '-')" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "${{ env.artifact }}", path: "results/*.json", if-no-files-found: error }
   collect:
     needs: score
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - name: Keep results from earlier runs
         run: |
@@ -55,14 +60,24 @@ jobs:
             git checkout FETCH_HEAD -- results
             git reset -q
           fi
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { pattern: "result-*", path: results, merge-multiple: true }
+      - name: Collect from earlier runs
+        if: ${{ inputs.collect_runs != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS: ${{ inputs.collect_runs }}
+        run: |
+          for id in $RUNS; do gh run download "$id" -p 'result-*' -D "/tmp/old/$id"; done
+          cp /tmp/old/*/*/*.json results/
       - run: pip install -e . && finbench site
       - name: Push to bench-results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B bench-results
+          # results and page only: GitHub refuses a push from a workflow if the branch carries workflow files
+          git checkout --orphan bench-results
+          git rm -rq --cached .
           git add results docs
           git commit -m "Benchmark run ${{ github.run_id }}" || exit 0
           git push -f origin bench-results
