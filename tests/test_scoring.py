@@ -4,7 +4,7 @@ import re
 import httpx
 import pytest
 
-from finbench.models import MAX_TOKENS, SYSTEM, Model, parse, prompt
+from finbench.models import API_MAX_TOKENS, MAX_TOKENS, SYSTEM, Model, parse, prompt
 from finbench.runner import load_tasks, rescore, run
 from finbench.scoring import mark
 
@@ -144,3 +144,18 @@ def test_reply_length_is_capped(monkeypatch):
 def test_instructions_do_not_leak_an_answer():
     keys = {t["answer"]["value"].lstrip("-") for t in BENCH["tasks"] if t["answer"]["type"] == "number"}
     assert not keys & set(re.findall(r"\d+(?:\.\d+)?", SYSTEM))
+
+
+def test_api_quota_errors_are_not_scored(tmp_path, monkeypatch):
+    monkeypatch.setenv("AI_API_KEY", "test")
+    n = []
+
+    def handler(req):
+        n.append(json.loads(req.content)["max_tokens"])
+        if len(n) > 2:
+            return httpx.Response(503)
+        return httpx.Response(200, json={"choices": [{"message": {"content": '{"answer": 5, "reasoning": ""}'}}]})
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    res = run(Model("api:x", client=client), BENCH, tmp_path)
+    assert res["summary"]["tasks"] == 2 and res["summary"]["counts"]["invalid"] == 0 and not res["complete"]
+    assert len(n) == 5 and set(n) == {API_MAX_TOKENS}       # gives up after 3 failures in a row

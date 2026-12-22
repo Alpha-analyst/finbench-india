@@ -25,7 +25,7 @@ Four scores come out of a run:
 * **Accuracy**: share of all 60 tasks answered correctly.
 * **Hallucination rate**: share of the 6 unanswerable tasks where the model made up an answer anyway.
 * **Over-caution rate**: share of answerable tasks the model refused.
-* **No usable reply**: share of tasks where the output was broken, had no answer, or hit the 700-token cap.
+* **No usable reply**: share of tasks where the output was broken, had no answer, or hit the length cap (700 tokens for local models, 8,000 for online ones, which may think first).
 
 ## Run it
 
@@ -47,6 +47,10 @@ Any OpenAI-compatible service also works. It is never used by default, because i
 ```bash
 export AI_API_URL=https://api.groq.com/openai/v1 AI_API_KEY=...   # your key; never commit it
 finbench run api:openai/gpt-oss-120b
+
+# Google Gemini
+export AI_API_URL=https://generativelanguage.googleapis.com/v1beta/openai AI_API_KEY=...
+AI_API_DELAY=7 finbench run api:gemini-3.8-flash     # 7 seconds between calls, for free-tier limits
 ```
 
 Other commands: `finbench tasks` lists every task and its key, `finbench run ... --only units` runs one category,
@@ -114,7 +118,7 @@ The model file is the one shipped in the [`llm-smollm2`](https://pypi.org/projec
 ## Tests
 
 ```bash
-pytest -q                    # 41 tests: answer key, scoring, reply parsing, runner (mock Ollama), results page
+pytest -q                    # 42 tests: answer key, scoring, reply parsing, runner (mock Ollama), results page
 python recheck/recheck.py    # redo all 60 answers independently
 ```
 

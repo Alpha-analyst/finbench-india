@@ -72,7 +72,8 @@ def parse(raw: str | None) -> Reply:
 LOCAL_TIMEOUT = 900            # seconds per question: a laptop or CI machine without a GPU can be slow
 
 
-MAX_TOKENS = 700               # same cap for every model; without it a weak model can write filler for ever
+MAX_TOKENS = 700               # reply cap for local models; without it a weak model can write filler for ever
+API_MAX_TOKENS = 8000          # online models may think before replying, and that thinking can count towards the cap
 
 
 class CappedJudge(Judge):
@@ -82,7 +83,7 @@ class CappedJudge(Judge):
         if self.provider == "ollama":
             body = {**body, "options": {**body.get("options", {}), "num_predict": MAX_TOKENS, "num_ctx": 4096, "seed": 0}}
         else:
-            body = {**body, "max_tokens": MAX_TOKENS}
+            body = {**body, "max_tokens": MAX_TOKENS if self.api_key == "none" else API_MAX_TOKENS}
         return super()._post(url, body, headers)
 
 
@@ -102,7 +103,8 @@ class Model:
             key = os.getenv("AI_API_KEY", "")
             if not key:
                 raise RuntimeError("api models need AI_API_KEY (and AI_API_URL). Paid services are never used by default.")
-            self.judge = CappedJudge("api", name, os.getenv("AI_API_URL", "https://api.openai.com/v1"), key, client=client)
+            self.judge = CappedJudge("api", name, os.getenv("AI_API_URL", "https://api.openai.com/v1"), key,
+                                     client=client or httpx.Client(timeout=300))
         elif kind == "baseline":
             if name not in ("reference", "abstain"):
                 raise ValueError("baselines are baseline:reference and baseline:abstain")

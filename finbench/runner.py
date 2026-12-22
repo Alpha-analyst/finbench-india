@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import re
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -51,10 +53,20 @@ def run(model: Model, bench: dict | None = None, out_dir: Path = RESULTS, only: 
         path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         return result
 
-    result = None
+    result, failures = None, 0
+    delay = float(os.getenv("AI_API_DELAY", "0")) if model.kind == "api" else 0      # seconds between calls, for free-tier limits
     for i, t in enumerate(tasks, 1):
         if t["id"] not in previous:
+            time.sleep(delay)
             rep = model.ask(t)
+            if model.kind == "api" and rep.raw is None:    # quota or network, not the model's fault: leave unanswered
+                failures += 1
+                if progress:
+                    progress(i, len(tasks), t["id"], "not reached")
+                if failures == 3:
+                    break                                  # run again later; answers so far are kept
+                continue
+            failures = 0
             kept[t["id"]] = {"id": t["id"], "answer": rep.answer, "reasoning": rep.reasoning, "raw": rep.raw,
                              "mark": mark(t, rep.answer, rep.error)}
             result = save()                                # after every answer, so an interrupted run can resume
@@ -83,4 +95,5 @@ def rescore(path: Path, bench: dict | None = None) -> dict:
 
 def load_results(out_dir: Path = RESULTS) -> list[dict]:
     rows = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out_dir.glob("*.json"))]
+    rows = [r for r in rows if r["replies"]]               # a model that was never reached has no score
     return sorted(rows, key=lambda r: (r["kind"] == "baseline", -r["summary"]["accuracy"]))

@@ -51,6 +51,8 @@ def main(argv: list[str] | None = None) -> int:
 
         res = run(model, only=a.only, progress=progress)
         s = res["summary"]
+        if not res["complete"] and not a.only:
+            print(f"\nPartial run: {s['tasks']} tasks answered. Run the same command again to finish it.", file=sys.stderr)
         if s["counts"]["invalid"] == s["tasks"]:
             print("\nNo usable replies. Is the model running? (Ollama: `ollama serve` and `ollama pull <model>`)", file=sys.stderr)
         print(f"\n{model.spec}: accuracy {s['accuracy']}%  hallucination {s['hallucination_rate']}%  "
