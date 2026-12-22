@@ -99,14 +99,20 @@ wanted; the instructions used "6.06%" as an example, which is the answer to a ta
 
 | Model | Accuracy | Hallucination | Over-caution | No usable reply |
 |---|---|---|---|---|
+| Qwen2.5 7B (Ollama, GitHub CPU runner) | 66.7% | 0.0% | 0.0% | 0.0% |
+| Gemma 3 4B (Ollama, GitHub CPU runner) | 55.0% | 16.7% | 0.0% | 3.3% |
+| Llama 3.2 3B (Ollama, GitHub CPU runner) | 33.3% | 66.7% | 1.9% | 8.3% |
 | SmolLM2-135M-Instruct (4-bit, llama.cpp, CPU) | 6.7% | 0.0% | 31.5% | 61.7% |
 | `baseline:reference` (answers from the key; proves the marking) | 100% | 0% | 0% | 0% |
 | `baseline:abstain` (refuses everything) | 10% | 0% | 100% | 0% |
 
 SmolLM2-135M is one of the smallest chat models there is, so this shows the floor, not what AI can do. It scored **below** the baseline
 that refuses everything: all 4 of its correct answers were refusals, it got no calculation right, and most replies left out the answer.
-Its 0% hallucination rate comes from refusing or breaking, not from judgement. Larger models have not been scored yet.
+Its 0% hallucination rate comes from refusing or breaking, not from judgement.
 The model file is the one shipped in the [`llm-smollm2`](https://pypi.org/project/llm-smollm2/) Python package.
+
+The three Ollama models were scored on Dec 22, 2026 by the **Benchmark** workflow on GitHub's free machines. Qwen2.5 7B is the only one
+that never made up an answer it could not know; Llama 3.2 3B invented an answer on 4 of the 6 tasks that have no answer.
 
 ## Limits
 
