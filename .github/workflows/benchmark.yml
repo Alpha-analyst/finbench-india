@@ -77,7 +77,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # results and page only: GitHub refuses a push from a workflow if the branch carries workflow files
           git checkout --orphan bench-results
-          git rm -rq --cached .
+          git rm -rfq --cached .
           git add results docs
           git commit -m "Benchmark run ${{ github.run_id }}" || exit 0
           git push -f origin bench-results
