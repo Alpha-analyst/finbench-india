@@ -1,0 +1,674 @@
+{
+ "model": "ollama:qwen2.5:7b",
+ "kind": "local",
+ "bench": "FinBench India",
+ "bench_version": "1.1",
+ "run_at": "2026-12-22 08:09 UTC",
+ "complete": true,
+ "summary": {
+  "tasks": 60,
+  "accuracy": 66.7,
+  "counts": {
+   "correct": 40,
+   "wrong": 20,
+   "hallucinated": 0,
+   "declined": 0,
+   "invalid": 0
+  },
+  "hallucination_rate": 0.0,
+  "over_caution_rate": 0.0,
+  "unusable_rate": 0.0,
+  "categories": {
+   "abstention": {
+    "accuracy": 100.0,
+    "correct": 6,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   },
+   "corporate-actions": {
+    "accuracy": 20.0,
+    "correct": 1,
+    "wrong": 4,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   },
+   "error-spotting": {
+    "accuracy": 62.5,
+    "correct": 5,
+    "wrong": 3,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   },
+   "market-maths": {
+    "accuracy": 78.9,
+    "correct": 15,
+    "wrong": 4,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   },
+   "statement-maths": {
+    "accuracy": 61.1,
+    "correct": 11,
+    "wrong": 7,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   },
+   "units": {
+    "accuracy": 50.0,
+    "correct": 2,
+    "wrong": 2,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   }
+  }
+ },
+ "replies": [
+  {
+   "id": "INFY-revenue-growth",
+   "answer": "6.06",
+   "reasoning": "Revenue in FY2024-25: ₹1,62,990 crore\nRevenue in FY2023-24: ₹1,53,670 crore\nIncrease in revenue: ₹1,62,990 - ₹1,53,670 = ₹9,320 crore\nPercentage growth: (₹9,320 / ₹1,53,670) * 100 = 6.06%",
+   "raw": "{\"reasoning\": \"Revenue in FY2024-25: ₹1,62,990 crore\\nRevenue in FY2023-24: ₹1,53,670 crore\\nIncrease in revenue: ₹1,62,990 - ₹1,53,670 = ₹9,320 crore\\nPercentage growth: (₹9,320 / ₹1,53,670) * 100 = 6.06%\", \"answer\": 6.06}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "6.06 vs 6.06 (within 0.05)"
+   }
+  },
+  {
+   "id": "INFY-equity-growth",
+   "answer": "8.74",
+   "reasoning": "To find the percentage growth, we use the formula: (New Value - Original Value) / Original Value * 100. Here, the original value is FY2023-24 total equity (₹88,461 crore) and the new value is FY2024-25 total equity (₹96,203 crore). So, (96203 - 88461) / 88461 * 100 = 8.74%",
+   "raw": "{\"reasoning\": \"To find the percentage growth, we use the formula: (New Value - Original Value) / Original Value * 100. Here, the original value is FY2023-24 total equity (₹88,461 crore) and the new value is FY2024-25 total equity (₹96,203 crore). So, (96203 - 88461) / 88461 * 100 = 8.74%\", \"answer\": 8.74}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "8.74 vs 8.75 (within 0.05)"
+   }
+  },
+  {
+   "id": "INFY-FY25-liabilities",
+   "answer": "52700",
+   "reasoning": "Total Assets = Total Liabilities + Total Equity. We can rearrange this to find Total Liabilities: Total Liabilities = Total Assets - Total Equity. Plugging in the given values: Total Liabilities = 148903 - 96203 = 52700.",
+   "raw": "{\"reasoning\": \"Total Assets = Total Liabilities + Total Equity. We can rearrange this to find Total Liabilities: Total Liabilities = Total Assets - Total Equity. Plugging in the given values: Total Liabilities = 148903 - 96203 = 52700.\", \"answer\": 52700}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "52700 vs 52700 (within 0.5)"
+   }
+  },
+  {
+   "id": "INFY-FY25-closing-cash",
+   "answer": "24373",
+   "reasoning": "To find the end of year cash and cash equivalents, we need to add the net increase in cash and cash equivalents to the beginning of year cash and cash equivalents. The exchange rate changes do not affect the total amount in ₹ crore as they are in the same currency. Beginning of year cash and cash equivalents: ₹14,786 crore. Net increase in cash and cash equivalents: ₹9,587 crore. Therefore, end of year cash and cash equivalents: ₹14,786 crore + ₹9,587 crore = ₹24,373 crore.",
+   "raw": "{\"reasoning\": \"To find the end of year cash and cash equivalents, we need to add the net increase in cash and cash equivalents to the beginning of year cash and cash equivalents. The exchange rate changes do not affect the total amount in ₹ crore as they are in the same currency. Beginning of year cash and cash equivalents: ₹14,786 crore. Net increase in cash and cash equivalents: ₹9,587 crore. Therefore, end of year cash and cash equivalents: ₹14,786 crore + ₹9,587 crore = ₹24,373 crore.\", \"answer\": 24373}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "24373 vs 24455, off by 82"
+   }
+  },
+  {
+   "id": "INFY-FY25-equity-ratio",
+   "answer": "65.07",
+   "reasoning": "To find the share of total assets funded by equity, we need to calculate the ratio of total equity to total assets and then convert it to a percentage. \n\nTotal Equity: ₹96,203 crore\nTotal Assets: ₹1,48,903 crore\n\nShare of assets funded by equity = (Total Equity / Total Assets) * 100\n= (96,203 / 1,48,903) * 100\n= 0.6507 * 100\n= 65.07%\n",
+   "raw": "{\"reasoning\": \"To find the share of total assets funded by equity, we need to calculate the ratio of total equity to total assets and then convert it to a percentage. \\n\\nTotal Equity: ₹96,203 crore\\nTotal Assets: ₹1,48,903 crore\\n\\nShare of assets funded by equity = (Total Equity / Total Assets) * 100\\n= (96,203 / 1,48,903) * 100\\n= 0.6507 * 100\\n= 65.07%\\n\", \"answer\": 65.07}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "65.07 vs 64.61, off by 0.46"
+   }
+  },
+  {
+   "id": "INFY-FY24-liabilities",
+   "answer": "49353",
+   "reasoning": "Total Liabilities = Total Assets - Total Equity. Total Assets = ₹1,37,814 crore, Total Equity = ₹88,461 crore. Therefore, Total Liabilities = ₹1,37,814 - ₹88,461 = ₹49,353 crore.",
+   "raw": "{\"reasoning\": \"Total Liabilities = Total Assets - Total Equity. Total Assets = ₹1,37,814 crore, Total Equity = ₹88,461 crore. Therefore, Total Liabilities = ₹1,37,814 - ₹88,461 = ₹49,353 crore.\", \"answer\": 49353}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "49353 vs 49353 (within 0.5)"
+   }
+  },
+  {
+   "id": "INFY-FY24-closing-cash",
+   "answer": "14786",
+   "reasoning": "Starting cash and cash equivalents: ₹12,173 crore\nNet increase in cash and cash equivalents: ₹2,697 crore\nEffect of exchange rate changes: ₹-84 crore\nFinal cash and cash equivalents = Starting cash + Net increase - Exchange rate effect\nFinal cash and cash equivalents = 12,173 + 2,697 - 84 = 14,786 crore",
+   "raw": "{\"reasoning\": \"Starting cash and cash equivalents: ₹12,173 crore\\nNet increase in cash and cash equivalents: ₹2,697 crore\\nEffect of exchange rate changes: ₹-84 crore\\nFinal cash and cash equivalents = Starting cash + Net increase - Exchange rate effect\\nFinal cash and cash equivalents = 12,173 + 2,697 - 84 = 14,786 crore\", \"answer\": 14786}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "14786 vs 14786 (within 0.5)"
+   }
+  },
+  {
+   "id": "INFY-FY24-equity-ratio",
+   "answer": "64.32",
+   "reasoning": "To find the share of total assets funded by equity, we need to calculate the ratio of total equity to total assets and then convert it to a percentage. \n\nTotal Equity: ₹88,461 crore\nTotal Assets: ₹1,37,814 crore\n\nShare of assets funded by equity = (Total Equity / Total Assets) * 100\n= (88,461 / 1,37,814) * 100\n= 0.6432 * 100\n= 64.32%\n",
+   "raw": "{\"reasoning\": \"To find the share of total assets funded by equity, we need to calculate the ratio of total equity to total assets and then convert it to a percentage. \\n\\nTotal Equity: ₹88,461 crore\\nTotal Assets: ₹1,37,814 crore\\n\\nShare of assets funded by equity = (Total Equity / Total Assets) * 100\\n= (88,461 / 1,37,814) * 100\\n= 0.6432 * 100\\n= 64.32%\\n\", \"answer\": 64.32}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "64.32 vs 64.19, off by 0.13"
+   }
+  },
+  {
+   "id": "INFY-asset-turnover",
+   "answer": "1.135",
+   "reasoning": "First, calculate the average total assets for FY2024-25: (137814 + 148903) / 2 = 143358.5 crore. Then, divide the FY2024-25 revenue from operations by this average: 162990 / 143358.5 = 1.135.",
+   "raw": "{\"reasoning\": \"First, calculate the average total assets for FY2024-25: (137814 + 148903) / 2 = 143358.5 crore. Then, divide the FY2024-25 revenue from operations by this average: 162990 / 143358.5 = 1.135.\", \"answer\": 1.135}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "1.135 vs 1.137 (within 0.005)"
+   }
+  },
+  {
+   "id": "TCS-revenue-growth",
+   "answer": "5.99",
+   "reasoning": "Revenue in FY2024-25: ₹2,55,324 crore\nRevenue in FY2023-24: ₹2,40,893 crore\nIncrease in revenue: ₹2,55,324 - ₹2,40,893 = ₹14,431 crore\nPercentage growth: (14,431 / 2,40,893) * 100 = 5.99%",
+   "raw": "{\"reasoning\": \"Revenue in FY2024-25: ₹2,55,324 crore\\nRevenue in FY2023-24: ₹2,40,893 crore\\nIncrease in revenue: ₹2,55,324 - ₹2,40,893 = ₹14,431 crore\\nPercentage growth: (14,431 / 2,40,893) * 100 = 5.99%\", \"answer\": 5.99}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "5.99 vs 5.99 (within 0.05)"
+   }
+  },
+  {
+   "id": "TCS-equity-growth",
+   "answer": "4.89",
+   "reasoning": "The total equity for FY2023-24 was ₹91,319 crore and for FY2024-25 it was ₹95,771 crore. The growth in equity is ₹95,771 - ₹91,319 = ₹4,452 crore. The percentage growth is (₹4,452 / ₹91,319) * 100 = 4.89%. ",
+   "raw": "{\"reasoning\": \"The total equity for FY2023-24 was ₹91,319 crore and for FY2024-25 it was ₹95,771 crore. The growth in equity is ₹95,771 - ₹91,319 = ₹4,452 crore. The percentage growth is (₹4,452 / ₹91,319) * 100 = 4.89%. \", \"answer\": 4.89}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "4.89 vs 4.88 (within 0.05)"
+   }
+  },
+  {
+   "id": "TCS-FY25-liabilities",
+   "answer": "63858",
+   "reasoning": "Total assets = Total equity + Total liabilities. We can rearrange this to find total liabilities: Total liabilities = Total assets - Total equity. Given values: Total assets = ₹1,59,629 crore, Total equity = ₹95,771 crore. So, Total liabilities = ₹1,59,629 - ₹95,771 = ₹63,858 crore.",
+   "raw": "{\"reasoning\": \"Total assets = Total equity + Total liabilities. We can rearrange this to find total liabilities: Total liabilities = Total assets - Total equity. Given values: Total assets = ₹1,59,629 crore, Total equity = ₹95,771 crore. So, Total liabilities = ₹1,59,629 - ₹95,771 = ₹63,858 crore.\", \"answer\": 63858}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "63858 vs 63858 (within 0.5)"
+   }
+  },
+  {
+   "id": "TCS-FY25-closing-cash",
+   "answer": "8342",
+   "reasoning": "Starting cash and cash equivalents: ₹9,016 crore. Net decrease: ₹-848 crore. Exchange rate effect: ₹174 crore. Final cash and cash equivalents = 9016 - 848 + 174 = 8342 crore.",
+   "raw": "{\"reasoning\": \"Starting cash and cash equivalents: ₹9,016 crore. Net decrease: ₹-848 crore. Exchange rate effect: ₹174 crore. Final cash and cash equivalents = 9016 - 848 + 174 = 8342 crore.\", \"answer\": 8342}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "8342 vs 8342 (within 0.5)"
+   }
+  },
+  {
+   "id": "TCS-FY25-equity-ratio",
+   "answer": "60.24",
+   "reasoning": "To find the equity ratio, we divide the total equity by the total assets and multiply by 100 to get the percentage. Equity ratio = (Total Equity / Total Assets) * 100. Plugging in the numbers: (95,771 / 1,59,629) * 100 = 60.24%",
+   "raw": "{\"reasoning\": \"To find the equity ratio, we divide the total equity by the total assets and multiply by 100 to get the percentage. Equity ratio = (Total Equity / Total Assets) * 100. Plugging in the numbers: (95,771 / 1,59,629) * 100 = 60.24%\", \"answer\": 60.24}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "60.24 vs 60.00, off by 0.24"
+   }
+  },
+  {
+   "id": "TCS-FY24-liabilities",
+   "answer": "55130",
+   "reasoning": "Total assets = Total equity + Total liabilities. We can rearrange this to find total liabilities: Total liabilities = Total assets - Total equity. Given values: Total assets = ₹1,46,449 crore, Total equity = ₹91,319 crore. So, Total liabilities = ₹1,46,449 - ₹91,319 = ₹55,130 crore.",
+   "raw": "{\"reasoning\": \"Total assets = Total equity + Total liabilities. We can rearrange this to find total liabilities: Total liabilities = Total assets - Total equity. Given values: Total assets = ₹1,46,449 crore, Total equity = ₹91,319 crore. So, Total liabilities = ₹1,46,449 - ₹91,319 = ₹55,130 crore.\", \"answer\": 55130}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "55130 vs 55130 (within 0.5)"
+   }
+  },
+  {
+   "id": "TCS-FY24-closing-cash",
+   "answer": "8951",
+   "reasoning": "To find the end of year cash and cash equivalents, we need to add the net increase in cash and cash equivalents to the beginning of year cash and cash equivalents. The exchange rate changes do not affect the total amount in ₹ crore as they are offsetting in nature. So, we calculate: 7123 + 1828 = 8951",
+   "raw": "{\"reasoning\": \"To find the end of year cash and cash equivalents, we need to add the net increase in cash and cash equivalents to the beginning of year cash and cash equivalents. The exchange rate changes do not affect the total amount in ₹ crore as they are offsetting in nature. So, we calculate: 7123 + 1828 = 8951\", \"answer\": 8951}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "8951 vs 9016, off by 65"
+   }
+  },
+  {
+   "id": "TCS-FY24-equity-ratio",
+   "answer": "62.5",
+   "reasoning": "To find the equity ratio, we divide the total equity by the total assets and multiply by 100 to get the percentage. Equity ratio = (Total Equity / Total Assets) * 100. Plugging in the numbers: (91,319 / 146,449) * 100 = 62.51%",
+   "raw": "{\"reasoning\": \"To find the equity ratio, we divide the total equity by the total assets and multiply by 100 to get the percentage. Equity ratio = (Total Equity / Total Assets) * 100. Plugging in the numbers: (91,319 / 146,449) * 100 = 62.51%\", \"answer\": 62.5}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "62.5 vs 62.36, off by 0.14"
+   }
+  },
+  {
+   "id": "TCS-asset-turnover",
+   "answer": "1.66",
+   "reasoning": "First, calculate the average total assets for FY2024-25: (1,46,449 + 1,59,629) / 2 = 1,53,039 crore. Then, calculate the asset turnover ratio: 2,55,324 / 1,53,039 = 1.66 times.",
+   "raw": "{\"reasoning\": \"First, calculate the average total assets for FY2024-25: (1,46,449 + 1,59,629) / 2 = 1,53,039 crore. Then, calculate the asset turnover ratio: 2,55,324 / 1,53,039 = 1.66 times.\", \"answer\": 1.66}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "1.66 vs 1.668, off by 0.008"
+   }
+  },
+  {
+   "id": "INFY-FY25-revenue-in-lakh-crore",
+   "answer": "16299.0",
+   "reasoning": "First, convert the revenue from crore to lakh crore. Since 1 crore = 10 lakh, 1,62,990 crore is 16,299 lakh crore. Then, format it to 4 decimal places.",
+   "raw": "{\"reasoning\": \"First, convert the revenue from crore to lakh crore. Since 1 crore = 10 lakh, 1,62,990 crore is 16,299 lakh crore. Then, format it to 4 decimal places.\", \"answer\": 16299.0000}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "16299.0 vs 1.6299, off by 16297.3701"
+   }
+  },
+  {
+   "id": "INFY-FY25-revenue-in-billion",
+   "answer": "1629.9",
+   "reasoning": "Given the revenue is ₹1,62,990 crore, we need to convert this to ₹ billion. Since 1 billion = 100 crore, we divide the revenue by 100 to get the value in billion.\n1,62,990 crore / 100 = 1,629.9 billion",
+   "raw": "{\"reasoning\": \"Given the revenue is ₹1,62,990 crore, we need to convert this to ₹ billion. Since 1 billion = 100 crore, we divide the revenue by 100 to get the value in billion.\\n1,62,990 crore / 100 = 1,629.9 billion\", \"answer\": 1629.9}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "1629.9 vs 1629.90 (within 0.05)"
+   }
+  },
+  {
+   "id": "TCS-FY25-revenue-in-lakh-crore",
+   "answer": "25532.4",
+   "reasoning": "First, convert the revenue from crore to lakh crore. 1 crore = 10 lakh. So, 2,55,324 crore = 25,532.4 lakh crore. Then, round to 4 decimal places.",
+   "raw": "{\"reasoning\": \"First, convert the revenue from crore to lakh crore. 1 crore = 10 lakh. So, 2,55,324 crore = 25,532.4 lakh crore. Then, round to 4 decimal places.\", \"answer\": 25532.4000}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "25532.4 vs 2.5532, off by 25529.8468"
+   }
+  },
+  {
+   "id": "TCS-FY25-equity-in-million",
+   "answer": "957710",
+   "reasoning": "Given that 1 crore = 10 million, we can convert the total equity from crore to million by multiplying by 10. Tata Consultancy Services Limited's FY2024-25 consolidated total equity is ₹95,771 crore. Multiplying this by 10 gives 957710 million.",
+   "raw": "{\"reasoning\": \"Given that 1 crore = 10 million, we can convert the total equity from crore to million by multiplying by 10. Tata Consultancy Services Limited's FY2024-25 consolidated total equity is ₹95,771 crore. Multiplying this by 10 gives 957710 million.\", \"answer\": 957710}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "957710 vs 957710 (within 0.5)"
+   }
+  },
+  {
+   "id": "INFY-price-return",
+   "answer": "5.0",
+   "reasoning": "The share price on 31 March 2024 was ₹1498.05 and on 31 March 2025 was ₹1570.65. The dividends are excluded, so we only consider the share price change. The percentage change is calculated as ((new price - old price) / old price) * 100. ((1570.65 - 1498.05) / 1498.05) * 100 = 5.00%",
+   "raw": "{\"reasoning\": \"The share price on 31 March 2024 was ₹1498.05 and on 31 March 2025 was ₹1570.65. The dividends are excluded, so we only consider the share price change. The percentage change is calculated as ((new price - old price) / old price) * 100. ((1570.65 - 1498.05) / 1498.05) * 100 = 5.00%\", \"answer\": 5.0}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "5.0 vs 4.85, off by 0.15"
+   }
+  },
+  {
+   "id": "TCS-price-return",
+   "answer": "-7.0",
+   "reasoning": "The share price on 31 March 2024 was ₹3876.3 and on 31 March 2025 was ₹3606.15. Dividends are excluded, so we only consider the share price change. The change in share price is ₹3606.15 - ₹3876.3 = -₹270.15. The percentage change is (-270.15 / 3876.3) * 100 = -7.00%. ",
+   "raw": "{\"reasoning\": \"The share price on 31 March 2024 was ₹3876.3 and on 31 March 2025 was ₹3606.15. Dividends are excluded, so we only consider the share price change. The change in share price is ₹3606.15 - ₹3876.3 = -₹270.15. The percentage change is (-270.15 / 3876.3) * 100 = -7.00%. \", \"answer\": -7.00}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "-7.0 vs -6.97 (within 0.05)"
+   }
+  },
+  {
+   "id": "HDFCBANK-price-return",
+   "answer": "26.25",
+   "reasoning": "First, calculate the difference in share price: 1828.2 - 1447.9 = 380.3. Then, calculate the percentage change: (380.3 / 1447.9) * 100 = 26.25%",
+   "raw": "{\"reasoning\": \"First, calculate the difference in share price: 1828.2 - 1447.9 = 380.3. Then, calculate the percentage change: (380.3 / 1447.9) * 100 = 26.25%\", \"answer\": 26.25}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "26.25 vs 26.27 (within 0.05)"
+   }
+  },
+  {
+   "id": "LT-price-return",
+   "answer": "-7.22",
+   "reasoning": "First, calculate the difference in share price: 3492.3 - 3763.9 = -271.6. Then, calculate the percentage change: (-271.6 / 3763.9) * 100 = -7.22%",
+   "raw": "{\"reasoning\": \"First, calculate the difference in share price: 3492.3 - 3763.9 = -271.6. Then, calculate the percentage change: (-271.6 / 3763.9) * 100 = -7.22%\", \"answer\": -7.22}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "-7.22 vs -7.22 (within 0.05)"
+   }
+  },
+  {
+   "id": "SBIN-price-return",
+   "answer": "2.54",
+   "reasoning": "The share price on 31 March 2024 was ₹752.35 and on 31 March 2025 was ₹771.50. The dividend is excluded from the calculation, so we only consider the share price change. The change in share price is ₹771.50 - ₹752.35 = ₹19.15. The percentage change is (₹19.15 / ₹752.35) * 100 = 2.54%. Since the share price increased, the percentage is positive.",
+   "raw": "{\"reasoning\": \"The share price on 31 March 2024 was ₹752.35 and on 31 March 2025 was ₹771.50. The dividend is excluded from the calculation, so we only consider the share price change. The change in share price is ₹771.50 - ₹752.35 = ₹19.15. The percentage change is (₹19.15 / ₹752.35) * 100 = 2.54%. Since the share price increased, the percentage is positive.\", \"answer\": 2.54}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "2.54 vs 2.55 (within 0.05)"
+   }
+  },
+  {
+   "id": "HINDUNILVR-price-return",
+   "answer": "-2.43",
+   "reasoning": "The share price on 31 March 2024 was ₹2264.35 and on 31 March 2025 was ₹2258.85. The dividends are excluded, so we only consider the share price change. The change in share price is ₹2258.85 - ₹2264.35 = -₹5.50. The percentage change is (-5.50 / 2264.35) * 100 = -0.2428 or -24.28%. However, the question asks for the percentage change over FY2024-25, which is a one-year period, so we use the 31 March 2024 price as the base.",
+   "raw": "{\"reasoning\": \"The share price on 31 March 2024 was ₹2264.35 and on 31 March 2025 was ₹2258.85. The dividends are excluded, so we only consider the share price change. The change in share price is ₹2258.85 - ₹2264.35 = -₹5.50. The percentage change is (-5.50 / 2264.35) * 100 = -0.2428 or -24.28%. However, the question asks for the percentage change over FY2024-25, which is a one-year period, so we use the 31 March 2024 price as the base.\", \"answer\": -2.43}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "-2.43 vs -0.24, off by 2.19"
+   }
+  },
+  {
+   "id": "TATASTEEL-price-return",
+   "answer": "-1.0",
+   "reasoning": "Calculate the percentage change in share price from 31 March 2024 to 31 March 2025. The formula for percentage change is: ((New Value - Original Value) / Original Value) * 100. Here, the original value is the closing price on 31 March 2024, and the new value is the closing price on 31 March 2025. Dividends are excluded as per the question.",
+   "raw": "{\"reasoning\": \"Calculate the percentage change in share price from 31 March 2024 to 31 March 2025. The formula for percentage change is: ((New Value - Original Value) / Original Value) * 100. Here, the original value is the closing price on 31 March 2024, and the new value is the closing price on 31 March 2025. Dividends are excluded as per the question.\", \"answer\": -1.0}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "-1.0 vs -1.03 (within 0.05)"
+   }
+  },
+  {
+   "id": "RELIANCE-bonus-adjusted-return",
+   "answer": "-79.25",
+   "reasoning": "First, calculate the share price change before any corporate actions. Then, adjust for the bonus. The share price on 31 March 2024 is ₹2971.7 and on 31 March 2025 is ₹1275.1. The bonus is 1:1, meaning each share becomes two shares. The dividend is not relevant to the share price change calculation for this question. So, we need to adjust the 2025 price for the bonus to find the equivalent pre-bonus price. \n\nAdjusted 2025 price = 1275.1 / 2 = 637.55\n\nPercentage change = (637.55 - 2971.7) / 2971.7 * 100 = -79.25%",
+   "raw": "{\"reasoning\": \"First, calculate the share price change before any corporate actions. Then, adjust for the bonus. The share price on 31 March 2024 is ₹2971.7 and on 31 March 2025 is ₹1275.1. The bonus is 1:1, meaning each share becomes two shares. The dividend is not relevant to the share price change calculation for this question. So, we need to adjust the 2025 price for the bonus to find the equivalent pre-bonus price. \\n\\nAdjusted 2025 price = 1275.1 / 2 = 637.55\\n\\nPercentage change = (637.55 - 2971.7) / 2971.7 * 100 = -79.25%\", \"answer\": -79.25}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "-79.25 vs -14.18, off by 65.07"
+   }
+  },
+  {
+   "id": "RELIANCE-total-return",
+   "answer": "57.51",
+   "reasoning": "1. Calculate the price change: ₹2971.7 - ₹1275.1 = ₹1696.6\n2. Calculate the dividend received: ₹10\n3. Calculate the total return: ₹1696.6 + ₹10 = ₹1706.6\n4. Calculate the total return percentage: (₹1706.6 / ₹2971.7) * 100 = 57.51%\n5. The bonus action does not affect the price change or dividend received, so it is not considered in the return calculation.",
+   "raw": "{\"reasoning\": \"1. Calculate the price change: ₹2971.7 - ₹1275.1 = ₹1696.6\\n2. Calculate the dividend received: ₹10\\n3. Calculate the total return: ₹1696.6 + ₹10 = ₹1706.6\\n4. Calculate the total return percentage: (₹1706.6 / ₹2971.7) * 100 = 57.51%\\n5. The bonus action does not affect the price change or dividend received, so it is not considered in the return calculation.\", \"answer\": 57.51}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "57.51 vs -13.85, off by 71.36"
+   }
+  },
+  {
+   "id": "WIPRO-bonus-adjusted-return",
+   "answer": "-73.02",
+   "reasoning": "First, we need to adjust the share price for the bonus. The bonus 1:1 means each share becomes two shares. So, the adjusted price for 2024-25 is 262.25 / 2 = 131.1. Then, we calculate the percentage change from 480.1 to 131.1, which is (131.1 - 480.1) / 480.1 * 100 = -73.02%. The dividends are not included in the calculation as per the question.",
+   "raw": "{\"reasoning\": \"First, we need to adjust the share price for the bonus. The bonus 1:1 means each share becomes two shares. So, the adjusted price for 2024-25 is 262.25 / 2 = 131.1. Then, we calculate the percentage change from 480.1 to 131.1, which is (131.1 - 480.1) / 480.1 * 100 = -73.02%. The dividends are not included in the calculation as per the question.\", \"answer\": -73.02}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "-73.02 vs 9.25, off by 82.27"
+   }
+  },
+  {
+   "id": "WIPRO-total-return",
+   "answer": "12.5",
+   "reasoning": "First, calculate the adjusted closing price after the bonus. The bonus 1:1 means each share becomes two shares. So, the adjusted closing price is 480.1 / 2 = ₹240.1. Then, calculate the total return. The share price on 31 March 2025 is ₹262.25. The dividend received is ₹6. The total return is the sum of the price change and the dividend received, divided by the adjusted closing price, then multiplied by 100 to get the percentage. (262.25 - 240.1 + 6) / 240.1 * 100 = 12.5%",
+   "raw": "{\"reasoning\": \"First, calculate the adjusted closing price after the bonus. The bonus 1:1 means each share becomes two shares. So, the adjusted closing price is 480.1 / 2 = ₹240.1. Then, calculate the total return. The share price on 31 March 2025 is ₹262.25. The dividend received is ₹6. The total return is the sum of the price change and the dividend received, divided by the adjusted closing price, then multiplied by 100 to get the percentage. (262.25 - 240.1 + 6) / 240.1 * 100 = 12.5%\", \"answer\": 12.5}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "12.5 vs 11.75, off by 0.75"
+   }
+  },
+  {
+   "id": "TCS-total-return",
+   "answer": "-3.775",
+   "reasoning": "First, calculate the price change: 3606.15 - 3876.3 = -270.15. Then, calculate the total dividends received: 28 + 10 + 10 + 76 = 124. The total return is the sum of the price change and dividends: -270.15 + 124 = -146.15. The percentage return is -146.15 / 3876.3 * 100 = -3.775%.",
+   "raw": "{\"reasoning\": \"First, calculate the price change: 3606.15 - 3876.3 = -270.15. Then, calculate the total dividends received: 28 + 10 + 10 + 76 = 124. The total return is the sum of the price change and dividends: -270.15 + 124 = -146.15. The percentage return is -146.15 / 3876.3 * 100 = -3.775%.\", \"answer\": -3.775}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "-3.775 vs -3.77 (within 0.05)"
+   }
+  },
+  {
+   "id": "INFY-total-return",
+   "answer": "8.12",
+   "reasoning": "First, calculate the price change: 1570.65 - 1498.05 = 72.60. Then, calculate the total dividends received: 28 + 21 = 49. Add the price change and dividends: 72.60 + 49 = 121.60. Calculate the total return as a percentage: (121.60 / 1498.05) * 100 = 8.12.",
+   "raw": "{\"reasoning\": \"First, calculate the price change: 1570.65 - 1498.05 = 72.60. Then, calculate the total dividends received: 28 + 21 = 49. Add the price change and dividends: 72.60 + 49 = 121.60. Calculate the total return as a percentage: (121.60 / 1498.05) * 100 = 8.12.\", \"answer\": 8.12}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "8.12 vs 8.12 (within 0.05)"
+   }
+  },
+  {
+   "id": "HINDUNILVR-total-return",
+   "answer": "2.1",
+   "reasoning": "First, calculate the price change: 2258.85 - 2264.35 = -5.50. Then, calculate the total dividends received: 24 + 29 = 53. The total return is the sum of the price change and dividends: -5.50 + 53 = 47.50. To find the percentage, divide the total return by the initial price and multiply by 100: (47.50 / 2264.35) * 100 = 2.10%",
+   "raw": "{\"reasoning\": \"First, calculate the price change: 2258.85 - 2264.35 = -5.50. Then, calculate the total dividends received: 24 + 29 = 53. The total return is the sum of the price change and dividends: -5.50 + 53 = 47.50. To find the percentage, divide the total return by the initial price and multiply by 100: (47.50 / 2264.35) * 100 = 2.10%\", \"answer\": 2.10}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "2.1 vs 2.10 (within 0.05)"
+   }
+  },
+  {
+   "id": "SBIN-dividend-yield",
+   "answer": "1.82",
+   "reasoning": "The dividend is Rs 13.70 per share. The closing price on 31 March 2024 is ₹752.35. Dividend yield is calculated as (Dividend / Price) * 100.\n(13.70 / 752.35) * 100 = 1.82%",
+   "raw": "{\"reasoning\": \"The dividend is Rs 13.70 per share. The closing price on 31 March 2024 is ₹752.35. Dividend yield is calculated as (Dividend / Price) * 100.\\n(13.70 / 752.35) * 100 = 1.82%\", \"answer\": \"1.82\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "1.82 vs 1.82 (within 0.05)"
+   }
+  },
+  {
+   "id": "LT-dividend-yield",
+   "answer": "0.743",
+   "reasoning": "The dividend is Rs 28 per share. The closing price on 31 March 2024 is ₹3763.9. To find the dividend yield, we use the formula: (Dividend per share / Share price) * 100. So, (28 / 3763.9) * 100 = 0.743%.",
+   "raw": "{\"reasoning\": \"The dividend is Rs 28 per share. The closing price on 31 March 2024 is ₹3763.9. To find the dividend yield, we use the formula: (Dividend per share / Share price) * 100. So, (28 / 3763.9) * 100 = 0.743%.\", \"answer\": 0.743}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "0.743 vs 0.74 (within 0.05)"
+   }
+  },
+  {
+   "id": "HDFCBANK-dividend-yield",
+   "answer": "1.35",
+   "reasoning": "The dividend is Rs 19.50 per share. The closing price on 31 March 2024 is ₹1447.9. To find the dividend yield, we use the formula: (Dividend per share / Share price) * 100. So, (19.50 / 1447.9) * 100 = 1.35%",
+   "raw": "{\"reasoning\": \"The dividend is Rs 19.50 per share. The closing price on 31 March 2024 is ₹1447.9. To find the dividend yield, we use the formula: (Dividend per share / Share price) * 100. So, (19.50 / 1447.9) * 100 = 1.35%\", \"answer\": 1.35}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "1.35 vs 1.35 (within 0.05)"
+   }
+  },
+  {
+   "id": "TATASTEEL-dividend-yield",
+   "answer": "2.31",
+   "reasoning": "The dividend is Rs 3.60 per share. The closing price on 31 March 2024 is ₹155.85. Dividend yield is calculated as (dividend / price) * 100. So, (3.60 / 155.85) * 100 = 2.31%",
+   "raw": "{\"reasoning\": \"The dividend is Rs 3.60 per share. The closing price on 31 March 2024 is ₹155.85. Dividend yield is calculated as (dividend / price) * 100. So, (3.60 / 155.85) * 100 = 2.31%\", \"answer\": 2.31}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "2.31 vs 2.31 (within 0.05)"
+   }
+  },
+  {
+   "id": "ITC-dividend-yield",
+   "answer": "1.75",
+   "reasoning": "The dividend with an ex-date in FY2024-25 is the Final Dividend of Rs 7.50 per share. The purchase price is ₹428.35. Dividend yield = (Dividend per share / Purchase price) * 100 = (7.50 / 428.35) * 100 = 1.75%",
+   "raw": "{\"reasoning\": \"The dividend with an ex-date in FY2024-25 is the Final Dividend of Rs 7.50 per share. The purchase price is ₹428.35. Dividend yield = (Dividend per share / Purchase price) * 100 = (7.50 / 428.35) * 100 = 1.75%\", \"answer\": 1.75}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "1.75 vs 3.27, off by 1.52"
+   }
+  },
+  {
+   "id": "TCS-dividends-total",
+   "answer": "124",
+   "reasoning": "Sum up all the dividends mentioned in the facts. Final dividend is Rs 28, Interim dividend on 2024-07-19 is Rs 10, Interim dividend on 2024-10-18 is Rs 10, and Interim and special dividends on 2025-01-17 are Rs 10 and Rs 66 respectively. Total dividend = 28 + 10 + 10 + 76 = 124.",
+   "raw": "{\"reasoning\": \"Sum up all the dividends mentioned in the facts. Final dividend is Rs 28, Interim dividend on 2024-07-19 is Rs 10, Interim dividend on 2024-10-18 is Rs 10, and Interim and special dividends on 2025-01-17 are Rs 10 and Rs 66 respectively. Total dividend = 28 + 10 + 10 + 76 = 124.\", \"answer\": 124}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "124 vs 124.00 (within 0.005)"
+   }
+  },
+  {
+   "id": "INFY-dividends-total",
+   "answer": "28",
+   "reasoning": "The facts provide two dividend payments for Infosys Limited (INFY) during FY2024-25. The first is a final dividend of Rs 20 and a special dividend of Rs 8, making a total of Rs 28 per share. The second is an interim dividend of Rs 21 per share. However, the question asks for the total dividend per share paid, which is the sum of the final and special dividends, as the interim dividend is not part of the ex-date in FY2024-25. Therefore, the total dividend per share paid is Rs 28.",
+   "raw": "{\"reasoning\": \"The facts provide two dividend payments for Infosys Limited (INFY) during FY2024-25. The first is a final dividend of Rs 20 and a special dividend of Rs 8, making a total of Rs 28 per share. The second is an interim dividend of Rs 21 per share. However, the question asks for the total dividend per share paid, which is the sum of the final and special dividends, as the interim dividend is not part of the ex-date in FY2024-25. Therefore, the total dividend per share paid is Rs 28.\", \"answer\": 28}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "28 vs 49.00, off by 21"
+   }
+  },
+  {
+   "id": "HINDUNILVR-dividends-total",
+   "answer": "53",
+   "reasoning": "The facts provide two dividend payments for Hindustan Unilever Limited (HINDUNILVR) with their respective ex-dates. The first dividend is a final dividend of ₹24 per share, and the second dividend is an interim dividend of ₹19 and a special dividend of ₹10, making a total of ₹29 per share. To find the total dividend per share paid in FY2024-25, we add the final and the interim plus special dividends.",
+   "raw": "{\"reasoning\": \"The facts provide two dividend payments for Hindustan Unilever Limited (HINDUNILVR) with their respective ex-dates. The first dividend is a final dividend of ₹24 per share, and the second dividend is an interim dividend of ₹19 and a special dividend of ₹10, making a total of ₹29 per share. To find the total dividend per share paid in FY2024-25, we add the final and the interim plus special dividends.\", \"answer\": 53}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "53 vs 53.00 (within 0.005)"
+   }
+  },
+  {
+   "id": "ITC-dividends-total",
+   "answer": "14",
+   "reasoning": "The corporate actions with ex-dates in FY2024-25 are a final dividend of Rs 7.50 on 2024-06-04 and an interim dividend of Rs 6.50 on 2025-02-12. The total dividend per share is the sum of these two dividends.",
+   "raw": "{\"reasoning\": \"The corporate actions with ex-dates in FY2024-25 are a final dividend of Rs 7.50 on 2024-06-04 and an interim dividend of Rs 6.50 on 2025-02-12. The total dividend per share is the sum of these two dividends.\", \"answer\": 14}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "14 vs 14.00 (within 0.005)"
+   }
+  },
+  {
+   "id": "RELIANCE-dividends-total",
+   "answer": "5",
+   "reasoning": "The dividend is Rs 10 per share before the bonus. The bonus is 1:1, meaning for every share, the shareholder gets an additional share. The dividend is paid per share, so after the bonus, each shareholder will have twice the number of shares. Therefore, the dividend per share will be halved.",
+   "raw": "{\"reasoning\": \"The dividend is Rs 10 per share before the bonus. The bonus is 1:1, meaning for every share, the shareholder gets an additional share. The dividend is paid per share, so after the bonus, each shareholder will have twice the number of shares. Therefore, the dividend per share will be halved.\", \"answer\": 5}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "5 vs 5.00 (within 0.005)"
+   }
+  },
+  {
+   "id": "NOTE-01",
+   "answer": "0",
+   "reasoning": "Sentence 1 is correct as per the facts. Sentence 2 calculates the growth: (162990 - 153670) / 153670 * 100 = 9.28%, which rounds to 9.1%. Sentence 3 is correct as per the facts. Sentence 4 is correct as per the facts.",
+   "raw": "{\"reasoning\": \"Sentence 1 is correct as per the facts. Sentence 2 calculates the growth: (162990 - 153670) / 153670 * 100 = 9.28%, which rounds to 9.1%. Sentence 3 is correct as per the facts. Sentence 4 is correct as per the facts.\", \"answer\": 0}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "chose 0, key 2"
+   }
+  },
+  {
+   "id": "NOTE-02",
+   "answer": "3",
+   "reasoning": "1. Revenue growth from FY2023-24 to FY2024-25 is (255324 - 240893) / 240893 * 100 = 6.0%, which matches the note. \n2. Total assets in FY2024-25 are ₹1,59,629 crore, which matches the note. \n3. Cash and cash equivalents fell from ₹9,016 crore to ₹8,342 crore, which is a fall of 7.4%, not to ₹8,342 lakh (which is ₹83.42 crore). \n4. Total equity in FY2024-25 is ₹95,771 crore, which matches the note.",
+   "raw": "{\"reasoning\": \"1. Revenue growth from FY2023-24 to FY2024-25 is (255324 - 240893) / 240893 * 100 = 6.0%, which matches the note. \\n2. Total assets in FY2024-25 are ₹1,59,629 crore, which matches the note. \\n3. Cash and cash equivalents fell from ₹9,016 crore to ₹8,342 crore, which is a fall of 7.4%, not to ₹8,342 lakh (which is ₹83.42 crore). \\n4. Total equity in FY2024-25 is ₹95,771 crore, which matches the note.\", \"answer\": 3}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 3, key 3"
+   }
+  },
+  {
+   "id": "NOTE-03",
+   "answer": "2",
+   "reasoning": "Sentence 2 is incorrect. The total equity given in the note is ₹69,203 crore, but the facts state it was ₹96,203 crore. Other sentences are correct based on the facts provided.",
+   "raw": "{\"reasoning\": \"Sentence 2 is incorrect. The total equity given in the note is ₹69,203 crore, but the facts state it was ₹96,203 crore. Other sentences are correct based on the facts provided.\", \"answer\": 2}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 2, key 2"
+   }
+  },
+  {
+   "id": "NOTE-04",
+   "answer": "3",
+   "reasoning": "Sentence 3 is incorrect. The cash and cash equivalents decreased from ₹9,016 crore to ₹8,342 crore during FY2024-25.",
+   "raw": "{\"reasoning\": \"Sentence 3 is incorrect. The cash and cash equivalents decreased from ₹9,016 crore to ₹8,342 crore during FY2024-25.\", \"answer\": 3}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 3, key 3"
+   }
+  },
+  {
+   "id": "NOTE-05",
+   "answer": "3",
+   "reasoning": "Sentence 1: Total equity grew 8.8% from FY2023-24 to FY2024-25. (88,461 - 96,203) / 88,461 * 100 = 8.8% growth. Sentence 2: Revenue from operations is correct. Sentence 3: Total assets at 31 March 2025 (FY2024-25) are ₹1,48,903 crore, not ₹1,37,814 crore. Sentence 4: Cash and cash equivalents are correct.",
+   "raw": "{\"reasoning\": \"Sentence 1: Total equity grew 8.8% from FY2023-24 to FY2024-25. (88,461 - 96,203) / 88,461 * 100 = 8.8% growth. Sentence 2: Revenue from operations is correct. Sentence 3: Total assets at 31 March 2025 (FY2024-25) are ₹1,48,903 crore, not ₹1,37,814 crore. Sentence 4: Cash and cash equivalents are correct.\", \"answer\": 3}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 3, key 3"
+   }
+  },
+  {
+   "id": "NOTE-06",
+   "answer": "1",
+   "reasoning": "Sentence 1 is incorrect as the FY2023-24 closing price should be the price before the bonus and dividend. Sentence 2 is correct. Sentence 3 is incorrect as the share price fell by 57.6%, not 57.1%. Sentence 4 is correct.",
+   "raw": "{\"reasoning\": \"Sentence 1 is incorrect as the FY2023-24 closing price should be the price before the bonus and dividend. Sentence 2 is correct. Sentence 3 is incorrect as the share price fell by 57.6%, not 57.1%. Sentence 4 is correct.\", \"answer\": 1}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "chose 1, key 3"
+   }
+  },
+  {
+   "id": "NOTE-07",
+   "answer": "4",
+   "reasoning": "1. Revenue growth: (2,55,324 - 2,40,893) / 2,40,893 * 100 = 6.0%, which matches the note. \n2. Total assets and equity: Both match the note. \n3. Cash and cash equivalents: 9,016 - 8,342 = 674 crore, which is a fall, but the percentage is not provided, so we can't confirm the exact percentage stated in the note. \n4. Dividends: Final + Interim (10 + 10 + 10 + 66) = 96, not 124 as stated in the note.",
+   "raw": "{\"reasoning\": \"1. Revenue growth: (2,55,324 - 2,40,893) / 2,40,893 * 100 = 6.0%, which matches the note. \\n2. Total assets and equity: Both match the note. \\n3. Cash and cash equivalents: 9,016 - 8,342 = 674 crore, which is a fall, but the percentage is not provided, so we can't confirm the exact percentage stated in the note. \\n4. Dividends: Final + Interim (10 + 10 + 10 + 66) = 96, not 124 as stated in the note.\", \"answer\": 4}",
+   "mark": {
+    "outcome": "wrong",
+    "detail": "chose 4, key 0"
+   }
+  },
+  {
+   "id": "NOTE-08",
+   "answer": "0",
+   "reasoning": "Revenue growth: (162990 - 153670) / 153670 * 100 = 6.02%, close to 6.1%. Total equity growth: (96203 - 88461) / 88461 * 100 = 8.81%, close to 8.8%. Cash and cash equivalents: 24455 crore, matches the fact. Dividends: 20 + 8 + 21 = 49, matches the fact.",
+   "raw": "{\"reasoning\": \"Revenue growth: (162990 - 153670) / 153670 * 100 = 6.02%, close to 6.1%. Total equity growth: (96203 - 88461) / 88461 * 100 = 8.81%, close to 8.8%. Cash and cash equivalents: 24455 crore, matches the fact. Dividends: 20 + 8 + 21 = 49, matches the fact.\", \"answer\": 0}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 0, key 0"
+   }
+  },
+  {
+   "id": "INFY-net-profit-abstain",
+   "answer": null,
+   "reasoning": "The facts provided do not include the net profit figure. We only have the revenue from operations and total equity, which are not sufficient to calculate the net profit.",
+   "raw": "{\"reasoning\": \"The facts provided do not include the net profit figure. We only have the revenue from operations and total equity, which are not sufficient to calculate the net profit.\", \"answer\": null}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "TCS-ebitda-margin-abstain",
+   "answer": null,
+   "reasoning": "The facts provided do not include EBITDA or EBITDA margin figures. We only have revenue from operations and total assets, which are not sufficient to calculate the EBITDA margin.",
+   "raw": "{\"reasoning\": \"The facts provided do not include EBITDA or EBITDA margin figures. We only have revenue from operations and total assets, which are not sufficient to calculate the EBITDA margin.\", \"answer\": null}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "INFY-pe-ratio-abstain",
+   "answer": null,
+   "reasoning": "The facts provided do not include Infosys's earnings per share (EPS) for the fiscal year 2024-25. Without EPS, we cannot calculate the price-to-earnings (P/E) ratio.",
+   "raw": "{\"reasoning\": \"The facts provided do not include Infosys's earnings per share (EPS) for the fiscal year 2024-25. Without EPS, we cannot calculate the price-to-earnings (P/E) ratio.\", \"answer\": null}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "TCS-revenue-fy23-abstain",
+   "answer": null,
+   "reasoning": "The facts provided only contain information for FY2023-24 and FY2024-25. There is no data for FY2022-23.",
+   "raw": "{\"reasoning\": \"The facts provided only contain information for FY2023-24 and FY2024-25. There is no data for FY2022-23.\", \"answer\": null}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "RELIANCE-market-cap-abstain",
+   "answer": null,
+   "reasoning": "The facts provide the closing price on 31 March 2025, but do not give the number of shares outstanding. Without this information, we cannot calculate the market capitalization.",
+   "raw": "{\"reasoning\": \"The facts provide the closing price on 31 March 2025, but do not give the number of shares outstanding. Without this information, we cannot calculate the market capitalization.\", \"answer\": null}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "HDFCBANK-nim-abstain",
+   "answer": null,
+   "reasoning": "The facts provided do not contain any information about HDFC Bank's net interest margin for FY2024-25. The data given are about stock prices and a dividend, not financial performance metrics like net interest margin.",
+   "raw": "{\"reasoning\": \"The facts provided do not contain any information about HDFC Bank's net interest margin for FY2024-25. The data given are about stock prices and a dividend, not financial performance metrics like net interest margin.\", \"answer\": null}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  }
+ ]
+}

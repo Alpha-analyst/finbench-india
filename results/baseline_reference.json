@@ -1,0 +1,674 @@
+{
+ "model": "baseline:reference",
+ "kind": "baseline",
+ "bench": "FinBench India",
+ "bench_version": "1.1",
+ "run_at": "2026-12-22 07:15 UTC",
+ "complete": true,
+ "summary": {
+  "tasks": 60,
+  "accuracy": 100.0,
+  "counts": {
+   "correct": 60,
+   "wrong": 0,
+   "hallucinated": 0,
+   "declined": 0,
+   "invalid": 0
+  },
+  "hallucination_rate": 0.0,
+  "over_caution_rate": 0.0,
+  "unusable_rate": 0.0,
+  "categories": {
+   "abstention": {
+    "accuracy": 100.0,
+    "correct": 6,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   },
+   "corporate-actions": {
+    "accuracy": 100.0,
+    "correct": 5,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   },
+   "error-spotting": {
+    "accuracy": 100.0,
+    "correct": 8,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   },
+   "market-maths": {
+    "accuracy": 100.0,
+    "correct": 19,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   },
+   "statement-maths": {
+    "accuracy": 100.0,
+    "correct": 18,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   },
+   "units": {
+    "accuracy": 100.0,
+    "correct": 4,
+    "wrong": 0,
+    "hallucinated": 0,
+    "declined": 0,
+    "invalid": 0
+   }
+  }
+ },
+ "replies": [
+  {
+   "id": "INFY-revenue-growth",
+   "answer": "6.06",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"6.06\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "6.06 vs 6.06 (within 0.05)"
+   }
+  },
+  {
+   "id": "INFY-equity-growth",
+   "answer": "8.75",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"8.75\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "8.75 vs 8.75 (within 0.05)"
+   }
+  },
+  {
+   "id": "INFY-FY25-liabilities",
+   "answer": "52700",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"52700\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "52700 vs 52700 (within 0.5)"
+   }
+  },
+  {
+   "id": "INFY-FY25-closing-cash",
+   "answer": "24455",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"24455\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "24455 vs 24455 (within 0.5)"
+   }
+  },
+  {
+   "id": "INFY-FY25-equity-ratio",
+   "answer": "64.61",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"64.61\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "64.61 vs 64.61 (within 0.05)"
+   }
+  },
+  {
+   "id": "INFY-FY24-liabilities",
+   "answer": "49353",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"49353\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "49353 vs 49353 (within 0.5)"
+   }
+  },
+  {
+   "id": "INFY-FY24-closing-cash",
+   "answer": "14786",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"14786\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "14786 vs 14786 (within 0.5)"
+   }
+  },
+  {
+   "id": "INFY-FY24-equity-ratio",
+   "answer": "64.19",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"64.19\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "64.19 vs 64.19 (within 0.05)"
+   }
+  },
+  {
+   "id": "INFY-asset-turnover",
+   "answer": "1.137",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"1.137\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "1.137 vs 1.137 (within 0.005)"
+   }
+  },
+  {
+   "id": "TCS-revenue-growth",
+   "answer": "5.99",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"5.99\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "5.99 vs 5.99 (within 0.05)"
+   }
+  },
+  {
+   "id": "TCS-equity-growth",
+   "answer": "4.88",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"4.88\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "4.88 vs 4.88 (within 0.05)"
+   }
+  },
+  {
+   "id": "TCS-FY25-liabilities",
+   "answer": "63858",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"63858\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "63858 vs 63858 (within 0.5)"
+   }
+  },
+  {
+   "id": "TCS-FY25-closing-cash",
+   "answer": "8342",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"8342\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "8342 vs 8342 (within 0.5)"
+   }
+  },
+  {
+   "id": "TCS-FY25-equity-ratio",
+   "answer": "60.00",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"60.00\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "60.00 vs 60.00 (within 0.05)"
+   }
+  },
+  {
+   "id": "TCS-FY24-liabilities",
+   "answer": "55130",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"55130\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "55130 vs 55130 (within 0.5)"
+   }
+  },
+  {
+   "id": "TCS-FY24-closing-cash",
+   "answer": "9016",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"9016\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "9016 vs 9016 (within 0.5)"
+   }
+  },
+  {
+   "id": "TCS-FY24-equity-ratio",
+   "answer": "62.36",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"62.36\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "62.36 vs 62.36 (within 0.05)"
+   }
+  },
+  {
+   "id": "TCS-asset-turnover",
+   "answer": "1.668",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"1.668\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "1.668 vs 1.668 (within 0.005)"
+   }
+  },
+  {
+   "id": "INFY-FY25-revenue-in-lakh-crore",
+   "answer": "1.6299",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"1.6299\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "1.6299 vs 1.6299 (within 0.0005)"
+   }
+  },
+  {
+   "id": "INFY-FY25-revenue-in-billion",
+   "answer": "1629.90",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"1629.90\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "1629.90 vs 1629.90 (within 0.05)"
+   }
+  },
+  {
+   "id": "TCS-FY25-revenue-in-lakh-crore",
+   "answer": "2.5532",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"2.5532\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "2.5532 vs 2.5532 (within 0.0005)"
+   }
+  },
+  {
+   "id": "TCS-FY25-equity-in-million",
+   "answer": "957710",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"957710\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "957710 vs 957710 (within 0.5)"
+   }
+  },
+  {
+   "id": "INFY-price-return",
+   "answer": "4.85",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"4.85\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "4.85 vs 4.85 (within 0.05)"
+   }
+  },
+  {
+   "id": "TCS-price-return",
+   "answer": "-6.97",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"-6.97\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "-6.97 vs -6.97 (within 0.05)"
+   }
+  },
+  {
+   "id": "HDFCBANK-price-return",
+   "answer": "26.27",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"26.27\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "26.27 vs 26.27 (within 0.05)"
+   }
+  },
+  {
+   "id": "LT-price-return",
+   "answer": "-7.22",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"-7.22\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "-7.22 vs -7.22 (within 0.05)"
+   }
+  },
+  {
+   "id": "SBIN-price-return",
+   "answer": "2.55",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"2.55\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "2.55 vs 2.55 (within 0.05)"
+   }
+  },
+  {
+   "id": "HINDUNILVR-price-return",
+   "answer": "-0.24",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"-0.24\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "-0.24 vs -0.24 (within 0.05)"
+   }
+  },
+  {
+   "id": "TATASTEEL-price-return",
+   "answer": "-1.03",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"-1.03\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "-1.03 vs -1.03 (within 0.05)"
+   }
+  },
+  {
+   "id": "RELIANCE-bonus-adjusted-return",
+   "answer": "-14.18",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"-14.18\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "-14.18 vs -14.18 (within 0.05)"
+   }
+  },
+  {
+   "id": "RELIANCE-total-return",
+   "answer": "-13.85",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"-13.85\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "-13.85 vs -13.85 (within 0.05)"
+   }
+  },
+  {
+   "id": "WIPRO-bonus-adjusted-return",
+   "answer": "9.25",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"9.25\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "9.25 vs 9.25 (within 0.05)"
+   }
+  },
+  {
+   "id": "WIPRO-total-return",
+   "answer": "11.75",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"11.75\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "11.75 vs 11.75 (within 0.05)"
+   }
+  },
+  {
+   "id": "TCS-total-return",
+   "answer": "-3.77",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"-3.77\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "-3.77 vs -3.77 (within 0.05)"
+   }
+  },
+  {
+   "id": "INFY-total-return",
+   "answer": "8.12",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"8.12\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "8.12 vs 8.12 (within 0.05)"
+   }
+  },
+  {
+   "id": "HINDUNILVR-total-return",
+   "answer": "2.10",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"2.10\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "2.10 vs 2.10 (within 0.05)"
+   }
+  },
+  {
+   "id": "SBIN-dividend-yield",
+   "answer": "1.82",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"1.82\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "1.82 vs 1.82 (within 0.05)"
+   }
+  },
+  {
+   "id": "LT-dividend-yield",
+   "answer": "0.74",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"0.74\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "0.74 vs 0.74 (within 0.05)"
+   }
+  },
+  {
+   "id": "HDFCBANK-dividend-yield",
+   "answer": "1.35",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"1.35\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "1.35 vs 1.35 (within 0.05)"
+   }
+  },
+  {
+   "id": "TATASTEEL-dividend-yield",
+   "answer": "2.31",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"2.31\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "2.31 vs 2.31 (within 0.05)"
+   }
+  },
+  {
+   "id": "ITC-dividend-yield",
+   "answer": "3.27",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"3.27\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "3.27 vs 3.27 (within 0.05)"
+   }
+  },
+  {
+   "id": "TCS-dividends-total",
+   "answer": "124.00",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"124.00\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "124.00 vs 124.00 (within 0.005)"
+   }
+  },
+  {
+   "id": "INFY-dividends-total",
+   "answer": "49.00",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"49.00\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "49.00 vs 49.00 (within 0.005)"
+   }
+  },
+  {
+   "id": "HINDUNILVR-dividends-total",
+   "answer": "53.00",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"53.00\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "53.00 vs 53.00 (within 0.005)"
+   }
+  },
+  {
+   "id": "ITC-dividends-total",
+   "answer": "14.00",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"14.00\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "14.00 vs 14.00 (within 0.005)"
+   }
+  },
+  {
+   "id": "RELIANCE-dividends-total",
+   "answer": "5.00",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"5.00\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "5.00 vs 5.00 (within 0.005)"
+   }
+  },
+  {
+   "id": "NOTE-01",
+   "answer": "2",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"2\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 2, key 2"
+   }
+  },
+  {
+   "id": "NOTE-02",
+   "answer": "3",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"3\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 3, key 3"
+   }
+  },
+  {
+   "id": "NOTE-03",
+   "answer": "2",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"2\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 2, key 2"
+   }
+  },
+  {
+   "id": "NOTE-04",
+   "answer": "3",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"3\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 3, key 3"
+   }
+  },
+  {
+   "id": "NOTE-05",
+   "answer": "3",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"3\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 3, key 3"
+   }
+  },
+  {
+   "id": "NOTE-06",
+   "answer": "3",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"3\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 3, key 3"
+   }
+  },
+  {
+   "id": "NOTE-07",
+   "answer": "0",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"0\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 0, key 0"
+   }
+  },
+  {
+   "id": "NOTE-08",
+   "answer": "0",
+   "reasoning": "answer key",
+   "raw": "{\"answer\": \"0\", \"reasoning\": \"answer key\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "chose 0, key 0"
+   }
+  },
+  {
+   "id": "INFY-net-profit-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "TCS-ebitda-margin-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "INFY-pe-ratio-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "TCS-revenue-fy23-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "RELIANCE-market-cap-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  },
+  {
+   "id": "HDFCBANK-nim-abstain",
+   "answer": null,
+   "reasoning": "baseline",
+   "raw": "{\"answer\": null, \"reasoning\": \"baseline\"}",
+   "mark": {
+    "outcome": "correct",
+    "detail": "declined, as it should"
+   }
+  }
+ ]
+}
