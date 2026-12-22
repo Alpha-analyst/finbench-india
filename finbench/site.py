@@ -21,12 +21,13 @@ CATEGORY_NAMES = {
 }
 
 
-def checked_ids() -> list[str]:
+def checked_ids(column: str = "checked_by_hand") -> list[str]:
+    """Task ids marked yes in tasks/review.csv: checked_by_hand = a person, recheck = the independent AI second pass."""
     p = ROOT / "tasks" / "review.csv"
     if not p.exists():
         return []
     with open(p, newline="", encoding="utf-8") as f:
-        return [r["id"] for r in csv.DictReader(f) if r["checked_by_hand"].strip().lower() in ("yes", "y", "true", "1")]
+        return [r["id"] for r in csv.DictReader(f) if (r.get(column) or "").strip().lower().startswith(("yes", "y", "true", "1"))]
 
 
 def build(out: Path = DOCS) -> Path:
@@ -37,6 +38,7 @@ def build(out: Path = DOCS) -> Path:
         "categories": CATEGORY_NAMES,
         "tasks": bench["tasks"],
         "checked": checked_ids(),
+        "rechecked": checked_ids("recheck"),
         "results": [{k: r[k] for k in ("model", "kind", "run_at", "complete", "summary")} |
                     {"answers": {x["id"]: {"answer": x["answer"], "reasoning": x["reasoning"], **x["mark"]} for x in r["replies"]}}
                     for r in results],
@@ -70,7 +72,7 @@ h2{font-size:20px;line-height:1.2;font-weight:600;margin:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:24px;overflow:hidden}
 .panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .panel-head p{margin:0;color:var(--muted);font-size:13px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr)}
 .kpi{padding:16px 20px;border-right:1px solid var(--line)}
 .kpi:last-child{border-right:0}
 .kpi b{display:block;font-size:28px;font-weight:600;line-height:1.2}
@@ -117,20 +119,20 @@ tr.row[aria-selected=true] td{background:var(--primary-soft)}
 .cmd{display:block;padding:10px 12px;margin-top:8px;white-space:pre-wrap}
 .muted{color:var(--muted)}
 footer{margin-top:32px;color:var(--muted);font-size:13px}
-@media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}.split{grid-template-columns:1fr}.list{border-right:0;border-bottom:1px solid var(--line);max-height:420px}}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(even){border-right:0}.kpi:nth-child(-n+4){border-bottom:1px solid var(--line)}.split{grid-template-columns:1fr}.list{border-right:0;border-bottom:1px solid var(--line);max-height:420px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>FinBench India</h1>
-  <p class="lede">Can an AI model do Indian finance correctly? 60 tasks built only from real annual-report figures and NSE prices, with an answer key worked out in exact maths. Every answer can be checked by hand.</p>
+  <p class="lede">Can an AI model do Indian finance correctly? 60 tasks built only from real annual-report figures and NSE prices, with an answer key worked out in exact maths. Every answer shows its working and source.</p>
 
   <section class="panel" aria-label="Benchmark at a glance">
     <div class="kpis" id="kpis"></div>
   </section>
 
   <section class="panel">
-    <div class="panel-head"><h2>Leaderboard</h2><p>Accuracy over all tasks. Hallucination: answered a question the facts could not support.</p></div>
+    <div class="panel-head"><h2>Leaderboard</h2><p>Accuracy over all tasks. Hallucination: answered a question the facts could not support. No usable reply: broken or cut-off output.</p></div>
     <div class="scroll" id="board"></div>
   </section>
 
@@ -165,17 +167,18 @@ const companies = new Set(D.tasks.map(t => t.company)).size;
 
 document.getElementById('kpis').innerHTML = [
   [D.bench.count, 'tasks'], [catKeys.length, 'skills tested'], [companies, 'NSE companies'],
-  [`${D.checked.length}/${D.bench.count}`, 'answers checked by hand'],
+  [`${D.rechecked.length}/${D.bench.count}`, 'answers re-checked against sources by AI'],
+  [`${D.checked.length}/${D.bench.count}`, 'answers checked by a person'],
 ].map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
 
 const models = D.results.filter(r => r.kind !== 'baseline'), bases = D.results.filter(r => r.kind === 'baseline');
 function rowsFor(list) {
   return list.map((r, i) => `<tr><td>${r.kind === 'baseline' ? '' : i + 1}</td><td><b>${esc(r.model)}</b>${r.complete ? '' : ' <span class="muted">(partial run)</span>'}<br><span class="muted">${esc(r.run_at)}</span></td>
   <td>${r.kind === 'baseline' ? '<span class="chip c-base">Baseline</span>' : r.kind === 'local' ? 'Local' : 'API'}</td>
-  <td class="n">${bar(r.summary.accuracy)}</td><td class="n">${r.summary.hallucination_rate.toFixed(1)}%</td><td class="n">${r.summary.over_caution_rate.toFixed(1)}%</td>
+  <td class="n">${bar(r.summary.accuracy)}</td><td class="n">${r.summary.hallucination_rate.toFixed(1)}%</td><td class="n">${r.summary.over_caution_rate.toFixed(1)}%</td><td class="n">${r.summary.unusable_rate.toFixed(1)}%</td>
   ${catKeys.map(c => `<td class="n">${r.summary.categories[c] ? r.summary.categories[c].accuracy.toFixed(0) + '%' : '–'}</td>`).join('')}</tr>`).join('');
 }
-const head = `<thead><tr><th>#</th><th>Model</th><th>Runs on</th><th class="n">Accuracy</th><th class="n">Hallucination</th><th class="n">Over-caution</th>${catKeys.map(c => `<th class="n">${cats[c]}</th>`).join('')}</tr></thead>`;
+const head = `<thead><tr><th>#</th><th>Model</th><th>Runs on</th><th class="n">Accuracy</th><th class="n">Hallucination</th><th class="n">Over-caution</th><th class="n">No usable reply</th>${catKeys.map(c => `<th class="n">${cats[c]}</th>`).join('')}</tr></thead>`;
 document.getElementById('board').innerHTML = (models.length ? '' :
   `<div class="empty"><b>No AI model has been scored yet.</b> Scores appear here only after a real run; nothing is estimated.
    Run a free local model with Ollama, then rebuild this page:<span class="cmd">finbench run ollama:qwen2.5:7b\nfinbench site</span></div>`) +
@@ -206,7 +209,7 @@ function show(id) {
       ${a.reasoning ? `<p>${esc(a.reasoning)}</p>` : ''}<p class="muted">${esc(a.detail)}</p></div>`;
   }).join('');
   document.getElementById('detail').innerHTML = `<h3>${esc(t.id)}</h3>
-    <div class="meta">${cats[t.category]} · ${esc(t.skill)} · ${checked ? '<span class="chip c-correct">Checked by hand</span>' : '<span class="chip c-declined">Not yet checked by hand</span>'}</div>
+    <div class="meta">${cats[t.category]} · ${esc(t.skill)} · ${D.rechecked.includes(id) ? '<span class="chip c-correct">Re-checked against source by AI</span> ' : ''}${checked ? '<span class="chip c-correct">Checked by a person</span>' : '<span class="chip c-declined">Not yet checked by a person</span>'}</div>
     <div class="q">${esc(t.question)}</div>
     <h4>Facts given to the model</h4><ul>${t.facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
     <h4>Answer key</h4><div class="key"><b>${esc(keyText(t.answer))}</b>${t.answer.tolerance ? ` <span class="muted">accepted within ±${esc(t.answer.tolerance)}</span>` : ''}<br>${esc(t.working)}</div>

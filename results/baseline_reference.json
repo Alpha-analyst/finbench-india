@@ -2,8 +2,8 @@
  "model": "baseline:reference",
  "kind": "baseline",
  "bench": "FinBench India",
- "bench_version": "1.0",
- "run_at": "2026-12-21 17:31 UTC",
+ "bench_version": "1.1",
+ "run_at": "2026-12-22 07:15 UTC",
  "complete": true,
  "summary": {
   "tasks": 60,
@@ -17,6 +17,7 @@
   },
   "hallucination_rate": 0.0,
   "over_caution_rate": 0.0,
+  "unusable_rate": 0.0,
   "categories": {
    "abstention": {
     "accuracy": 100.0,

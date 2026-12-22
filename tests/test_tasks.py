@@ -1,9 +1,10 @@
 """The answer key: rebuilt from data, structurally sound, and spot-checked against sums done by hand."""
+import importlib.util
 import json
 from decimal import Decimal
 
 from finbench.build import Builder
-from finbench.runner import TASKS_FILE, load_tasks
+from finbench.runner import ROOT, TASKS_FILE, load_tasks
 
 BENCH = load_tasks()
 TASKS = {t["id"]: t for t in BENCH["tasks"]}
@@ -66,3 +67,25 @@ def test_abstain_tasks_give_no_answer_in_facts():
             text = " ".join(t["facts"]).lower()
             for word in ("net profit", "ebitda", "earnings per share", "fy2022-23", "shares outstanding", "net interest"):
                 assert word not in text, (t["id"], word)
+
+
+def test_independent_recheck_agrees():
+    """recheck/recheck.py redoes all 60 from figures read again at source, without using finbench."""
+    spec = importlib.util.spec_from_file_location("recheck", ROOT / "recheck" / "recheck.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    res = mod.check(BENCH["tasks"])
+    assert len(res) == 60 and not [k for k, (ok, _) in res.items() if not ok]
+
+
+def test_recheck_catches_a_wrong_key():
+    spec = importlib.util.spec_from_file_location("recheck", ROOT / "recheck" / "recheck.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    bad = json.loads(json.dumps([TASKS["INFY-revenue-growth"], TASKS["NOTE-07"]]))
+    bad[0]["answer"]["value"], bad[1]["answer"]["value"] = "6.16", "2"
+    assert not any(ok for ok, _ in mod.check(bad).values())
+
+
+def test_conversion_tasks_state_the_precision():
+    assert all("to 4 decimal places" in TASKS[f"{c}-FY25-revenue-in-lakh-crore"]["question"] for c in ("INFY", "TCS"))

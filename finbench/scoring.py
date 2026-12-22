@@ -63,5 +63,6 @@ def summarise(tasks: list[dict], marks: dict[str, dict]) -> dict:
         "counts": total,
         "hallucination_rate": pct(total["hallucinated"], abstain_n),
         "over_caution_rate": pct(total["declined"], answerable),
+        "unusable_rate": pct(total["invalid"], n),
         "categories": {c: {"accuracy": pct(v["correct"], sum(v.values())), **v} for c, v in sorted(by_cat.items())},
     }

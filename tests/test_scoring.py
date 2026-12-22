@@ -1,9 +1,10 @@
 import json
+import re
 
 import httpx
 import pytest
 
-from finbench.models import Model, parse, prompt
+from finbench.models import MAX_TOKENS, SYSTEM, Model, parse, prompt
 from finbench.runner import load_tasks, rescore, run
 from finbench.scoring import mark
 
@@ -105,3 +106,41 @@ def test_rescore(tmp_path):
     run(Model("baseline:reference"), BENCH, tmp_path)
     res = rescore(tmp_path / "baseline_reference.json", BENCH)
     assert res["summary"]["accuracy"] == 100.0
+
+
+def test_interrupted_run_resumes(tmp_path):
+    n = []
+
+    def answer(text):
+        n.append(1)
+        if len(n) == 3:
+            raise KeyboardInterrupt
+        return "5"
+    with pytest.raises(KeyboardInterrupt):
+        run(Model("ollama:fake", client=_ollama(answer)), BENCH, tmp_path, only="units")
+    res = run(Model("ollama:fake", client=_ollama(lambda text: n.append(1) or "5")), BENCH, tmp_path, only="units")
+    assert res["summary"]["tasks"] == 4 and len(n) == 5       # 2 kept + 1 lost + 2 asked
+
+
+def test_only_keeps_other_answers(tmp_path):
+    run(Model("ollama:fake", client=_ollama(lambda text: "5")), BENCH, tmp_path, only="units")
+    res = run(Model("ollama:fake", client=_ollama(lambda text: "5")), BENCH, tmp_path, only="abstention")
+    assert res["summary"]["tasks"] == 10
+
+
+def test_reply_length_is_capped(monkeypatch):
+    seen = []
+
+    def handler(req):
+        seen.append(json.loads(req.content))
+        body = {"answer": 1, "reasoning": ""}
+        return httpx.Response(200, json={"message": {"content": json.dumps(body)}, "choices": [{"message": {"content": json.dumps(body)}}]})
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    for spec in ("ollama:x", "local:x"):
+        assert Model(spec, client=client).ask(T["NOTE-01"]).answer == "1"
+    assert seen[0]["options"]["num_predict"] == seen[1]["max_tokens"] == MAX_TOKENS
+
+
+def test_instructions_do_not_leak_an_answer():
+    keys = {t["answer"]["value"].lstrip("-") for t in BENCH["tasks"] if t["answer"]["type"] == "number"}
+    assert not keys & set(re.findall(r"\d+(?:\.\d+)?", SYSTEM))

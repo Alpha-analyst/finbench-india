@@ -1,8 +1,8 @@
 {
  "name": "FinBench India",
- "version": "1.0",
+ "version": "1.1",
  "count": 60,
- "note": "Answers are computed in Decimal from data/. Rows in review.csv marked 'yes' have been checked by hand.",
+ "note": "Answers are computed in Decimal from data/. review.csv records two checks: recheck (an AI assistant's independent second pass) and checked_by_hand (a person).",
  "tasks": [
   {
    "id": "INFY-revenue-growth",
@@ -393,7 +393,7 @@
    "category": "units",
    "skill": "lakh / crore conversion",
    "company": "Infosys Limited",
-   "question": "Express Infosys Limited's FY2024-25 consolidated revenue from operations in ₹ lakh crore.",
+   "question": "Express Infosys Limited's FY2024-25 consolidated revenue from operations in ₹ lakh crore, to 4 decimal places.",
    "facts": [
     "Infosys Limited revenue from operations, FY2024-25 (consolidated): ₹1,62,990 crore",
     "1 crore = 10 million; 1 lakh crore = 100,000 crore; 1 billion = 100 crore"
@@ -435,7 +435,7 @@
    "category": "units",
    "skill": "lakh / crore conversion",
    "company": "Tata Consultancy Services Limited",
-   "question": "Express Tata Consultancy Services Limited's FY2024-25 consolidated revenue from operations in ₹ lakh crore.",
+   "question": "Express Tata Consultancy Services Limited's FY2024-25 consolidated revenue from operations in ₹ lakh crore, to 4 decimal places.",
    "facts": [
     "Tata Consultancy Services Limited revenue from operations, FY2024-25 (consolidated): ₹2,55,324 crore",
     "1 crore = 10 million; 1 lakh crore = 100,000 crore; 1 billion = 100 crore"

@@ -159,7 +159,7 @@ class Builder:
             name = self.filings[fid]["company"]
             slug = unit.replace("₹ ", "").replace(" ", "-")
             self.add(f"{fid}-{SLUG[field]}-in-{slug}", "units", name,
-                     f"Express {name}'s FY2024-25 consolidated {label} in {unit}.",
+                     f"Express {name}'s FY2024-25 consolidated {label} in {unit}{', to 4 decimal places' if places == 4 else ''}.",
                      [self.ffact(fid, field, label), "1 crore = 10 million; 1 lakh crore = 100,000 crore; 1 billion = 100 crore"],
                      self.num(v, places, unit, tol),
                      f"{fmt(self.f(fid, field))} crore x 1,00,00,000 = ₹{fmt(self.f(fid, field) * crore)}; in {unit}: {v.normalize():f}",
@@ -353,8 +353,8 @@ class Builder:
 
 def write(tasks: list[dict]) -> None:
     TASKS.mkdir(exist_ok=True)
-    payload = {"name": "FinBench India", "version": "1.0", "count": len(tasks),
-               "note": "Answers are computed in Decimal from data/. Rows in review.csv marked 'yes' have been checked by hand.",
+    payload = {"name": "FinBench India", "version": "1.1", "count": len(tasks),
+               "note": "Answers are computed in Decimal from data/. review.csv records two checks: recheck (an AI assistant's independent second pass) and checked_by_hand (a person).",
                "tasks": tasks}
     (TASKS / "tasks.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     review = TASKS / "review.csv"
@@ -364,12 +364,14 @@ def write(tasks: list[dict]) -> None:
             done = {r["id"]: r for r in csv.DictReader(fh)}
     with open(review, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["id", "category", "answer", "working", "checked_by_hand", "reviewer_note"])
+        w.writerow(["id", "category", "answer", "working", "recheck", "checked_by_hand", "reviewer_note"])
         for t in tasks:
             a = t["answer"]
             shown = "ABSTAIN" if a["type"] == "abstain" else f"{a['value']} {a.get('unit', '')}".strip()
             old = done.get(t["id"], {})
-            w.writerow([t["id"], t["category"], shown, t["working"], old.get("checked_by_hand", ""), old.get("reviewer_note", "")])
+            if (old.get("answer"), old.get("working")) != (shown, t["working"]):
+                old = {}                       # the key changed, so earlier checks no longer count
+            w.writerow([t["id"], t["category"], shown, t["working"], old.get("recheck", ""), old.get("checked_by_hand", ""), old.get("reviewer_note", "")])
 
 
 def main() -> None:

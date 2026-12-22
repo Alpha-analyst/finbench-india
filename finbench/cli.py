@@ -1,7 +1,7 @@
 """finbench: command line.
 
     finbench tasks                       list the tasks and their answer keys
-    finbench run ollama:qwen2.5:7b       score a model (also api:<model>, baseline:reference, baseline:abstain)
+    finbench run ollama:qwen2.5:7b       score a model (also local:<model>, api:<model>, baseline:reference, baseline:abstain)
     finbench rescore                     mark saved replies again after a key change
     finbench site                        rebuild docs/index.html from results/
     finbench build                       regenerate tasks from data/
@@ -23,7 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     t = sub.add_parser("tasks", help="list tasks")
     t.add_argument("--category")
     r = sub.add_parser("run", help="score a model")
-    r.add_argument("model", help="ollama:<model> | api:<model> | baseline:reference | baseline:abstain")
+    r.add_argument("model", help="ollama:<model> | local:<model> | api:<model> | baseline:reference | baseline:abstain")
     r.add_argument("--only", help="one category or task id")
     sub.add_parser("rescore", help="re-mark saved results")
     sub.add_parser("site", help="rebuild the results page")

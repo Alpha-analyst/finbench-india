@@ -1,0 +1,58 @@
+key,value,source
+INFY25_assets,148903,Infosys Form 6-K
+INFY24_assets,137814,Infosys Form 6-K
+INFY25_equity,96203,Infosys Form 6-K
+INFY24_equity,88461,Infosys Form 6-K
+INFY25_revenue,162990,Infosys Form 6-K
+INFY24_revenue,153670,Infosys Form 6-K
+INFY25_cash_open,14786,Infosys Form 6-K
+INFY24_cash_open,12173,Infosys Form 6-K
+INFY25_cash_net,9587,Infosys Form 6-K
+INFY24_cash_net,2697,Infosys Form 6-K
+INFY25_cash_fx,82,Infosys Form 6-K
+INFY24_cash_fx,-84,Infosys Form 6-K
+INFY25_cash_close,24455,Infosys Form 6-K
+INFY24_cash_close,14786,Infosys Form 6-K
+TCS25_assets,159629,TCS Ind AS statements
+TCS24_assets,146449,TCS Ind AS statements
+TCS25_equity,95771,TCS Ind AS statements
+TCS24_equity,91319,TCS Ind AS statements
+TCS25_revenue,255324,TCS Ind AS statements
+TCS24_revenue,240893,TCS Ind AS statements
+TCS25_cash_open,9016,TCS Ind AS statements
+TCS24_cash_open,7123,TCS Ind AS statements
+TCS25_cash_net,-848,TCS Ind AS statements
+TCS24_cash_net,1828,TCS Ind AS statements
+TCS25_cash_fx,174,TCS Ind AS statements
+TCS24_cash_fx,65,TCS Ind AS statements
+TCS25_cash_close,8342,TCS Ind AS statements
+TCS24_cash_close,9016,TCS Ind AS statements
+INFY_p24,1498.05,NSE close
+INFY_p25,1570.65,NSE close
+TCS_p24,3876.3,NSE close
+TCS_p25,3606.15,NSE close
+HDFCBANK_p24,1447.9,NSE close
+HDFCBANK_p25,1828.2,NSE close
+RELIANCE_p24,2971.7,NSE close
+RELIANCE_p25,1275.1,NSE close
+ITC_p24,428.35,NSE close
+WIPRO_p24,480.1,NSE close
+WIPRO_p25,262.25,NSE close
+LT_p24,3763.9,NSE close
+LT_p25,3492.3,NSE close
+SBIN_p24,752.35,NSE close
+SBIN_p25,771.5,NSE close
+HINDUNILVR_p24,2264.35,NSE close
+HINDUNILVR_p25,2258.85,NSE close
+TATASTEEL_p24,155.85,NSE close
+TATASTEEL_p25,154.24,NSE close
+INFY_div,8+20+21,NSE corporate actions
+TCS_div,28+10+10+10+66,NSE corporate actions
+HDFCBANK_div,19.50,NSE corporate actions
+RELIANCE_div_prebonus,10,NSE corporate actions
+ITC_div,7.50+6.50,NSE corporate actions
+WIPRO_div,6,NSE corporate actions
+LT_div,28,NSE corporate actions
+SBIN_div,13.70,NSE corporate actions
+HINDUNILVR_div,24+19+10,NSE corporate actions
+TATASTEEL_div,3.60,NSE corporate actions

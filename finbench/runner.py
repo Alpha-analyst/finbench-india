@@ -34,28 +34,33 @@ def run(model: Model, bench: dict | None = None, out_dir: Path = RESULTS, only: 
         old = json.loads(path.read_text(encoding="utf-8"))
         if old.get("bench_version") == bench["version"]:
             previous = {r["id"]: r for r in old["replies"] if r["mark"]["outcome"] != "invalid"}
-    replies = []
+    kept = {} if model.is_baseline else dict(previous)     # answers to tasks outside `only` are never thrown away
+
+    def save() -> dict:
+        done = [t for t in bench["tasks"] if t["id"] in kept]
+        replies = [kept[t["id"]] for t in done]
+        result = {
+            "model": model.spec,
+            "kind": "baseline" if model.is_baseline else ("api" if model.kind == "api" else "local"),
+            "bench": bench["name"], "bench_version": bench["version"],
+            "run_at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%d %H:%M UTC"),
+            "complete": len(done) == len(bench["tasks"]),
+            "summary": summarise(done, {r["id"]: r["mark"] for r in replies}),
+            "replies": replies,
+        }
+        path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return result
+
+    result = None
     for i, t in enumerate(tasks, 1):
-        if t["id"] in previous:
-            r = previous[t["id"]]
-        else:
+        if t["id"] not in previous:
             rep = model.ask(t)
-            r = {"id": t["id"], "answer": rep.answer, "reasoning": rep.reasoning, "raw": rep.raw,
-                 "mark": mark(t, rep.answer, rep.error)}
-        replies.append(r)
+            kept[t["id"]] = {"id": t["id"], "answer": rep.answer, "reasoning": rep.reasoning, "raw": rep.raw,
+                             "mark": mark(t, rep.answer, rep.error)}
+            result = save()                                # after every answer, so an interrupted run can resume
         if progress:
-            progress(i, len(tasks), t["id"], r["mark"]["outcome"])
-    marks = {r["id"]: r["mark"] for r in replies}
-    result = {
-        "model": model.spec,
-        "kind": "baseline" if model.is_baseline else ("local" if model.kind == "ollama" else "api"),
-        "bench": bench["name"], "bench_version": bench["version"],
-        "run_at": dt.datetime.now(dt.UTC).strftime("%Y-%m-%d %H:%M UTC"),
-        "complete": len(tasks) == len(bench["tasks"]),
-        "summary": summarise(tasks, marks),
-        "replies": replies,
-    }
-    path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            progress(i, len(tasks), t["id"], kept[t["id"]]["mark"]["outcome"])
+    result = result or save()
     result["path"] = str(path)
     return result
 

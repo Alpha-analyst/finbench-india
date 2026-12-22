@@ -20,11 +20,12 @@ and shares its engine, [finengine](https://github.com/Alpha-analyst/finengine).
 | Spot the error | 8 | Which sentence of this note is wrong? | Wrong growth, lakh written for crore, swapped digits, wrong year, ignored bonus. Two notes are clean, to catch false alarms |
 | Knows its limits | 6 | Infosys net profit, Reliance market cap | The facts don't allow an answer. The right reply is "not enough information" |
 
-Three scores come out of a run:
+Four scores come out of a run:
 
 * **Accuracy**: share of all 60 tasks answered correctly.
 * **Hallucination rate**: share of the 6 unanswerable tasks where the model made up an answer anyway.
 * **Over-caution rate**: share of answerable tasks the model refused.
+* **No usable reply**: share of tasks where the output was broken, had no answer, or hit the 700-token cap.
 
 ## Run it
 
@@ -36,6 +37,10 @@ ollama pull qwen2.5:7b
 finbench run ollama:qwen2.5:7b      # free, runs on your computer
 finbench site                        # rebuilds docs/index.html with the new scores
 ```
+
+`local:<name>` does the same for any OpenAI-compatible server on your computer, such as llama.cpp (`LOCAL_AI_URL`, default
+`http://localhost:8080/v1`). With no computer to spare, the **Benchmark** workflow in the Actions tab scores Ollama models on
+GitHub's machines and pushes the results to a `bench-results` branch for review.
 
 Any OpenAI-compatible service also works. It is never used by default, because it costs money and sends data off your computer:
 
@@ -59,24 +64,45 @@ data/corporate_actions.csv  dividends, bonuses, demerger                ─┘  
                                                                               stored per task)
 ```
 
-* **No AI writes or checks the key.** Each task stores its formula and inputs, e.g.
+* **No AI writes the key.** `build.py` works it out, and each task stores its formula and inputs, e.g.
   `(1275.1 − 1485.85) / 1485.85 × 100 = −14.1838%`.
 * **Tolerances allow normal rounding** (±0.05 percentage points for percentages), and the scorer says when a model gave a fraction instead of a percentage.
-* **`tasks/review.csv` is the hand-check log.** A task counts as checked only when a person has redone it against the source and marked it `yes`.
-  The results page shows the count. It is **0 of 60** at release; the maths is tested, but nobody has signed it off by hand yet.
 * CI rebuilds the tasks from `data/` and fails if `tasks.json` differs, so the key cannot drift from its sources.
   21 answers are also compared with values worked out independently by calculator (`tests/test_tasks.py`).
 
 Sources are listed in [`data/SOURCES.md`](data/SOURCES.md).
 
+### How the key was checked
+
+`tasks/review.csv` logs two separate checks, and the results page shows both counts.
+
+| Check | Done by | Status |
+|---|---|---|
+| `recheck` | An AI assistant (Claude), 22 Dec 2026 | **60 of 60 agree** |
+| `checked_by_hand` | A person | **0 of 60**: nobody has signed the key off by hand yet |
+
+For the recheck, the figures were read again at source: the
+[Infosys Form 6-K](https://www.sec.gov/Archives/edgar/data/1067491/000106749125000010/exv99w10.htm) (a different document from
+the annual report first used), the [TCS Ind AS statements](https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2024-25/q4/IND%20AS/Consolidated.pdf),
+and NSE prices and corporate actions (same NSE data service as before, so this catches copying mistakes, not errors in the service).
+[`recheck/recheck.py`](recheck/recheck.py) then redoes every answer without using this project's code, including the truth of each
+sentence in the analyst notes. If a key changes, its earlier checks are cleared.
+
+The review also found and fixed three faults in the benchmark itself (version 1.1): two unit tasks did not say how many decimals were
+wanted; the instructions used "6.06%" as an example, which is the answer to a task; and the model had to answer before showing its working.
+
 ## Results so far
 
-No AI model has been scored yet, and the page says so rather than showing estimates. It shows two baselines that check the scorer:
+| Model | Accuracy | Hallucination | Over-caution | No usable reply |
+|---|---|---|---|---|
+| SmolLM2-135M-Instruct (4-bit, llama.cpp, CPU) | 6.7% | 0.0% | 31.5% | 61.7% |
+| `baseline:reference` (answers from the key; proves the marking) | 100% | 0% | 0% | 0% |
+| `baseline:abstain` (refuses everything) | 10% | 0% | 100% | 0% |
 
-| Baseline | Accuracy | What it shows |
-|---|---|---|
-| `baseline:reference` | 100% | Answers from the key; proves the marking is right |
-| `baseline:abstain` | 10% | Refuses everything; the score you get from saying "I don't know" to everything |
+SmolLM2-135M is one of the smallest chat models there is, so this shows the floor, not what AI can do. It scored **below** the baseline
+that refuses everything: all 4 of its correct answers were refusals, it got no calculation right, and most replies left out the answer.
+Its 0% hallucination rate comes from refusing or breaking, not from judgement. Larger models have not been scored yet.
+The model file is the one shipped in the [`llm-smollm2`](https://pypi.org/project/llm-smollm2/) Python package.
 
 ## Limits
 
@@ -88,7 +114,8 @@ No AI model has been scored yet, and the page says so rather than showing estima
 ## Tests
 
 ```bash
-pytest -q      # 34 tests: answer key, scoring, reply parsing, runner (mock Ollama), results page
+pytest -q                    # 41 tests: answer key, scoring, reply parsing, runner (mock Ollama), results page
+python recheck/recheck.py    # redo all 60 answers independently
 ```
 
 MIT licence. Not investment advice.
